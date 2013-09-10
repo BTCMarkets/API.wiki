@@ -25,6 +25,14 @@ The intention of these restrictions is to limit the possibility that intercepted
 
 
 ### Authentication example
+Below is an example of creating signature for order/history API. 
+
+In this example the request body is:
+
+```json
+{"currency":"AUD", "instrument":"BTC", "limit":"10"}
+```
+
 
 
 
