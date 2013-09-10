@@ -24,5 +24,7 @@ A valid client timestamp must be used for authenticated requests. the timestamp 
 The intention of these restrictions is to limit the possibility that intercepted requests could be replayed by an adversary.  
 
 
+### Authentication example
+
 
 
