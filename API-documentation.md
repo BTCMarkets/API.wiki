@@ -48,19 +48,19 @@ In this example the parameters used to calculate the signature are:
 The string to sing is:
 
 ``
-'/order/history' + '\n' + '1378818710123' + '{"currency":"AUD", "instrument":"BTC", "limit":"10"}'
+'/order/history' + '\n' + '1378818710123' + '\n' + '{"currency":"AUD", "instrument":"BTC", "limit":"10"}'
 ``
  
 Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature:
 'JYInIvKykaa2niikf+2TjkrYuTeo8hnO6swqGWpPgev/T96u436AlmoYo5Ym2sJoD6x2ExTIT2Xgq92Wfu3HvA=='
 
 Now we are ready to build a http request with all the headers and parameters required.
+``
 "Accept": "*/*"
 "Accept-Charset": "UTF-8"
 "Content-Type": "application/json"
 "apikey": <your API key>
 "timestamp": <timestamp used in above process to create the signature>
 "signature": "JYInIvKykaa2niikf+2TjkrYuTeo8hnO6swqGWpPgev/T96u436AlmoYo5Ym2sJoD6x2ExTIT2Xgq92Wfu3HvA=="
-
-
+``
 
