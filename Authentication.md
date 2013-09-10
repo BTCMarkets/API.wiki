@@ -1,6 +1,4 @@
 
-## Authentication 
-
 To authenticate a request, you will need to build a string which includes several elements of the http request. You will then use your private API key to calculate a HMAC of that string. 
 
 This will generate a signature string which needs to be added as a parameter of the request by using the syntax described in the following sections. 
