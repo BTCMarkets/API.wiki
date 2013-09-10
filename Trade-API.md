@@ -1,0 +1,1 @@
+Trade API covers all order placement and trade management.
