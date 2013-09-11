@@ -2,6 +2,7 @@ Trade API covers all order placement and trade management.
 
 ## Create an order
 path: /order/create
+http post
 
 sample request:
 ```json
@@ -21,7 +22,7 @@ sample error response
 
 ## Cancel an order
 path: /order/cancel
-
+http post
 
 sample request:
 
@@ -36,6 +37,7 @@ sample response:
 
 ## Order history
 path: /order/history
+http post
 
 sample request:
 
@@ -51,6 +53,10 @@ sample response:
 
 ## Open Orders
 path: /order/open
+http post
 
 This is similar to the order history request and response. The only difference is that this method only returns open orders. 
+
+## Create Batch orders
+coming soon...
 
