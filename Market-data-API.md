@@ -4,7 +4,7 @@ Currently the APIs are cached for 30 seconds and all service calls are monitored
 
 Tick:
 
-https://api.btcmarkets.net/market/BTC/AUD/tick
+path: /market/BTC/AUD/tick
 
 sample response:
 ```json
@@ -13,7 +13,7 @@ sample response:
 
 Orderbook:
 
-https://api.btcmarkets.net/market/BTC/AUD/orderbook
+path: /market/BTC/AUD/orderbook
 
 sample response:
 ```json
@@ -22,7 +22,7 @@ sample response:
 
 Trades:
 
-https://api.btcmarkets.net/market/BTC/AUD/trades
+path: /market/BTC/AUD/trades
 
 sample response:
 ```json
@@ -31,4 +31,4 @@ sample response:
 
 `since` is an optional parameter for trades (get trades since the trade id). For instance:
 
-https://api.btcmarkets.net/market/BTC/AUD/trades?since=59868345231
+/market/BTC/AUD/trades?since=59868345231
