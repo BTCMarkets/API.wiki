@@ -1,6 +1,6 @@
 Trade API covers all order placement and trade management.
 
-## create an order
+## Create an order
 path: /order/create
 
 sample request:
@@ -19,7 +19,7 @@ sample error response
 {"success":false,"errorCode":3,"errorMessage":"Invalid argument.","id":0,"clientRequestId":"abc-cdf-1000"}
 ```
 
-## cancel an order
+## Cancel an order
 path: /order/cancel
 
 
@@ -34,8 +34,19 @@ sample response:
 {"success":true,"errorCode":null,"errorMessage":null,"responses":[{"success":false,"errorCode":3,"errorMessage":"order does not exist.","id":6840125478}]}
 ```
 
+## Order history
+path: /order/history
 
+sample request:
 
+```json
+{"currency":"AUD","instrument":"BTC","limit":10,"since":33434568724}
+```
 
+sample response:
+
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"orders":[{"id":1003245675,"currency":"AUD","instrument":"BTC","orderSide":"Bid","ordertype":"Limit","creationTime":1378862733366,"status":"Placed","errorMessage":null,"price":13000000000,"volume":10000000,"openVolume":10000000,"clientRequestId":null,"trades":[]},{"id":4345675,"currency":"AUD","instrument":"BTC","orderSide":"Ask","ordertype":"Limit","creationTime":1378636912705,"status":"Fully Matched","errorMessage":null,"price":13000000000,"volume":10000000,"openVolume":0,"clientRequestId":null,"trades":[{"id":5345677,"creationTime":1378636913151,"description":null,"price":13000000000,"volume":10000000,"fee":100000}]}]}
+```
 
 
