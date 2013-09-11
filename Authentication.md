@@ -39,9 +39,10 @@ The string to sing is:
 Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature:
 'bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=='
 
+
 Now we are ready to build a http request with all the headers and parameters required.
 
-`
+
 * "Accept": "*/*"
 * "Accept-Charset": "UTF-8"
 * "Content-Type": "application/json"
@@ -49,7 +50,7 @@ Now we are ready to build a http request with all the headers and parameters req
 * "timestamp": <timestamp used in above process to create the signature>
 * "signature": "bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=="
 
-`
+
 
 
 
