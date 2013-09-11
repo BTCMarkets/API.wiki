@@ -1,4 +1,3 @@
-
 To authenticate a request, you will need to build a string which includes several elements of the http request. You will then use your private API key to calculate a HMAC of that string. 
 
 This will generate a signature string which needs to be added as a parameter of the request by using the syntax described in the following sections. 
@@ -38,7 +37,7 @@ The string to sing is:
 ``
  
 Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature:
-'JYInIvKykaa2niikf+2TjkrYuTeo8hnO6swqGWpPgev/T96u436AlmoYo5Ym2sJoD6x2ExTIT2Xgq92Wfu3HvA=='
+'bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=='
 
 Now we are ready to build a http request with all the headers and parameters required.
 ``
@@ -48,7 +47,7 @@ Now we are ready to build a http request with all the headers and parameters req
 * "Content-Type": "application/json"
 * "apikey": <your API key>
 * "timestamp": <timestamp used in above process to create the signature>
-* "signature": "JYInIvKykaa2niikf+2TjkrYuTeo8hnO6swqGWpPgev/T96u436AlmoYo5Ym2sJoD6x2ExTIT2Xgq92Wfu3HvA=="
+* "signature": "bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=="
 
 ``
 
