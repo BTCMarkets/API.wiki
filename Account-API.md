@@ -1,0 +1,14 @@
+## Get account balances for all wallets
+
+This method returns list of balances per currency.
+
+path: /account/balance
+
+http get 
+
+sample response 
+```json
+[{"balance":1000000000,"pendingFunds":0,"currency":"AUD"},{"balance":1000000000,"pendingFunds":0,"currency":"BTC"},{"balance":1000000000,"pendingFunds":0,"currency":"LTC"}]
+```
+
+
