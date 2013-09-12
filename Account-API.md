@@ -6,7 +6,7 @@ This method returns list of account balances per currency.
 
 path: /account/balance
 
-accepts http GET only
+accepts http GET only.
 
 sample response 
 ```json
