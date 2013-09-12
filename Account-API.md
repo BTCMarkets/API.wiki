@@ -1,3 +1,5 @@
+Covers all account related methods.
+
 ## Get account balance
 
 This method returns list of balances per currency.
