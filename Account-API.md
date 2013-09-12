@@ -1,4 +1,4 @@
-## Get account balances for all wallets
+## Get account balance
 
 This method returns list of balances per currency.
 
