@@ -14,3 +14,5 @@ sample response
 ```
 
 
+Note: When building string to sign for authentication, do not add post data.
+
