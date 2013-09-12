@@ -2,7 +2,7 @@ Covers all account related methods.
 
 ## Get account balance
 
-This method returns list of balances per currency.
+This method returns list of account balances per currency.
 
 path: /account/balance
 
