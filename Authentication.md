@@ -45,7 +45,7 @@ Use HmacSHA512 algorithm in order to sign above string with your API private key
 Now we are ready to build a http request with all the headers and parameters required.
 
 
-* "Accept": "*/*"
+* "Accept": "application/json"
 * "Accept-Charset": "UTF-8"
 * "Content-Type": "application/json"
 * "apikey": <your API key>
