@@ -1,4 +1,4 @@
-Market data API is accessible through HTTPS and parameters are passed using GET-requests. All responses are encoded in JSON.
+Market data API is accessible through https and parameters are passed using GET-requests. All responses are encoded in JSON.
 
 Currently the APIs are cached for 30 seconds and all service calls are monitored for excessive load so please don’t query more often than once every 1 minute.
 
