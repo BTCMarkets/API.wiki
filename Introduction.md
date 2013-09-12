@@ -3,6 +3,8 @@ BTC Markets provides a simple REST API which allows for integration of business 
 
 All requests use the "application/json" content type and must use https. 
 
+Unless specified all API methods use http POST.
+
 If you have any feedback on the API please post a question in our support center.
 
 
