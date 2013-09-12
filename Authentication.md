@@ -48,8 +48,8 @@ Now we are ready to build a http request with all the headers and parameters req
 * "Accept": "application/json"
 * "Accept-Charset": "UTF-8"
 * "Content-Type": "application/json"
-* "apikey": <your API key>
-* "timestamp": <timestamp used in above process to create the signature>
+* "apikey": "your API key"
+* "timestamp": "timestamp used in above process to create the signature"
 * "signature": "bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=="
 
 
