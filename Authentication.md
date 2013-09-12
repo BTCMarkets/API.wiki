@@ -30,12 +30,14 @@ In this example the parameters used to calculate the signature are:
 {"currency":"AUD", "instrument":"BTC", "limit":"10"}
 ```
 
-The string to sing is:
+The string to sign is:
 
 ``
 '/order/history' + '\n' + '1378818710123' + '\n' + '{"currency":"AUD", "instrument":"BTC", "limit":"10"}'
 ``
  
+Note: if creating a signature for http GET method then post data will be null and therefore no need to add it to this string. 
+
 Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature:
 'bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=='
 
