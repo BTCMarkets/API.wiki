@@ -5,6 +5,8 @@ All requests use the "application/json" content type and must use https.
 
 Unless specified all API methods use http POST.
 
+The base url for the API is: https://api.btcmarkets.net
+
 If you have any feedback on the API please post a question in our support center.
 
 
