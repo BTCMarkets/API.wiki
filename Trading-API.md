@@ -44,7 +44,7 @@ path: /order/history
 
 http post
 
-since parameter for this api method is is the order id. 
+since parameter for this api method is the order id. 
 
 sample request:
 
@@ -71,7 +71,7 @@ path: /order/trade/history
 
 http post
 
-since parameter for this api method is is the trade id. 
+since parameter for this api method is the trade id. 
 
 sample request:
 
