@@ -1,11 +1,25 @@
 Trade API covers all order placement and trade management.
 
+## Order Status
+Below is the list of possible order status values:
+* New
+* Placed
+* Failed
+* Error
+* Cancelled
+* Partially Cancelled
+* Fully Matched
+* Partially Matched
+
 ## Create an order
 path: /order/create
 
 http post
 
-Please note that the clientRequestId is not currently used but must be specified. Any string is valid.
+Please note:
+* The clientRequestId is not currently used but must be specified. Any string is valid.
+* Price of $130 = 13000000000 (i.e x 100000000)
+* Volume of 1 BTC = 100000000 (i.e x 100000000)
 
 sample request:
 ```json
