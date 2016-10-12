@@ -11,4 +11,14 @@ If you have any feedback on the API please post a question in our support center
 
 
 ## Getting started
-Before using API please take some time to understand the authentication mechanism built into the API.  Some parts of the API require authentifcation and in those cases you will be required to register with BTC Markets and then contact support@btcmarkets.net who can generate the required API keys for you. 
+Before using API please take some time to understand the authentication mechanism built into the API.  Some parts of the API require authentication and in those cases you will be required to register with BTC Markets and then generate a set of API keys.
+
+## Why Do I Get a Cloudflare Message When Attempting To Access the API?
+Make sure you have a valid user agent set in your code.
+
+## Why Do I Get "authentication failed" Message?
+Please check the list below as failing to meet any one of those requirements can cause this error.
+* Secret key must be encoded to base64
+* Confirm public key and secret are correct by logging into your account and confirming the values are correct.
+* Timestamp/nonce is in milliseconds and therefore must be 13 digits long.
+* The order of post variables is important and must be exact otherwise an invalid HMAC will be created.
