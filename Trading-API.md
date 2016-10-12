@@ -5,6 +5,8 @@ path: /order/create
 
 http post
 
+Please note that the clientRequestId is not currently used but must be specified. Any string is valid.
+
 sample request:
 ```json
 {"currency":"AUD","instrument":"BTC","price":13000000000,"volume":10000000,"orderSide":"Bid","ordertype":"Limit","clientRequestId":"abc-cdf-1000"}
@@ -42,6 +44,8 @@ path: /order/history
 
 http post
 
+since parameter for this api method is is the order id. 
+
 sample request:
 
 ```json
@@ -66,6 +70,8 @@ This is similar to the order history request and response. The only difference i
 path: /order/trade/history
 
 http post
+
+since parameter for this api method is is the trade id. 
 
 sample request:
 
