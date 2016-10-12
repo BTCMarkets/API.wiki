@@ -8,7 +8,13 @@ A valid client timestamp must be used for authenticated requests. the timestamp 
 
 The intention of these restrictions is to limit the possibility that intercepted requests could be replayed by an adversary.  
 
-
+## Why Do I Get "authentication failed" Message?
+Please check the list below as failing to meet any one of those requirements can cause this error.
+* Secret key must be encoded to base64
+* Confirm public key and secret are correct by logging into your account and confirming the values are correct.
+* Timestamp/nonce is in milliseconds and therefore must be 13 digits long.
+* The computer executing your code should have it's time synced to a NTP (Network time protocol) server to ensure it doesn't fall out of sync with the API server. A variance of 30 seconds will cause the request to fail.
+* The order of post variables is important and must be exact otherwise an invalid HMAC will be created.
 ### Authentication example
 Below is an example of creating signature for order/history API. 
 
