@@ -15,11 +15,3 @@ Before using API please take some time to understand the authentication mechanis
 
 ## Why Do I Get a Cloudflare Message When Attempting To Access the API?
 Make sure you have a valid user agent set in your code.
-
-## Why Do I Get "authentication failed" Message?
-Please check the list below as failing to meet any one of those requirements can cause this error.
-* Secret key must be encoded to base64
-* Confirm public key and secret are correct by logging into your account and confirming the values are correct.
-* Timestamp/nonce is in milliseconds and therefore must be 13 digits long.
-* The computer executing your code should have it's time synced to a NTP (Network time protocol) server to ensure it doesn't fall out of sync with the API server. A variance of 30 seconds will cause the request to fail.
-* The order of post variables is important and must be exact otherwise an invalid HMAC will be created.
