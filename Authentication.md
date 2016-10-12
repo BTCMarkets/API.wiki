@@ -4,7 +4,7 @@ This will generate a signature string which needs to be added as a parameter of 
 
 
 ### Timestamp/nonce
-A valid client timestamp must be used for authenticated requests. the timestamp included with an authenticated request must be within +/- 30 seconds of the server timestamp at the time when the request is received. Failing to submit a timestamp will result in Authentication fail response. 
+A valid client timestamp must be used for authenticated requests. the timestamp included with an authenticated request must be within +/- 30 seconds of the server timestamp at the time when the request is received. Failing to submit a timestamp will result in authentication fail response. Please ensure the computer executing your code has it's time synced to a NTP (Network time protocol) server to ensure it doesn't fall out of sync with the API server.
 
 The intention of these restrictions is to limit the possibility that intercepted requests could be replayed by an adversary.  
 
