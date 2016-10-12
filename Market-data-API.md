@@ -8,7 +8,7 @@ path: /market/BTC/AUD/tick
 
 sample response:
 ```json
-{"bestBid":13700000000,"bestAsk":14000000000,"lastPrice":14000000000,"currency":"AUD","instrument":"BTC","timestamp":1378878117}
+{"bestBid":844.0,"bestAsk":844.98,"lastPrice":845.0,"currency":"AUD","instrument":"BTC","timestamp":1476242958,"volume24h":172.60804}
 ```
 
 Orderbook:
