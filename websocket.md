@@ -2,7 +2,7 @@
 BTC Markets provides real-time public market as well as account related trading events using websocket.
 
 
-## Public market data events
+## Public market events
 endpoint: https://socket.btcmarkets.net
 
 ### sample code in node.js in order to receive tick events
