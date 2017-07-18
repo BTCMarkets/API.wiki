@@ -42,6 +42,27 @@ socket.on('disconnect', function(){
 ```
 
 
+### orderbook events
+
+Use the following channel name and event name in order to receive orderbook events
+
+```javascript
+var instrument = 'BTC';
+var currency = 'AUD';
+var eventName = 'OrderBookChange';
+var channelName = 'Orderbook_' + instrument + currency;
+```
+
+### trade events
+
+Use the following channel name and event name in order to receive trade events
+
+```javascript
+var instrument = 'BTC';
+var currency = 'AUD';
+var eventName = 'MarketTrade';
+var channelName = 'TRADE_' + instrument + currency; 
+```
 
 
 ## Account related Events
