@@ -31,7 +31,7 @@ socket.on('disconnect', function(){
 
 ### sample tick event received via websocket
 
-```json
+```javascript
 { volume24h: 56524541285,
   bestBid: 287602000000,
   bestAsk: 288817000000,
