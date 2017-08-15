@@ -4,8 +4,7 @@ Users can call any public or private APIs and below limits are enforced. For pri
 
 We may decide to change those limits or add new ones depending on usage patterns and traffic.  
 
-
-### Default limit: 50 calls per 10 seconds 
+### Default limit: 25 calls per 10 seconds 
  
 * `/order/create`
 * `/order/open`
