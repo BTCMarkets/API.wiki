@@ -49,7 +49,7 @@ sample success response:
 path: /fundtransfer/history
 method: http get
 
-Providing list of fund transfers 
+Providing list of deposits and withdraws and with ability to paginate between records. 
 
 This is coming soon for preview. 
 
