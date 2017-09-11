@@ -18,6 +18,14 @@ sample success response:
 ```
 
 
+**Note: Destination tag for Ripple**
+When calling withdrawCrypto API for XRP, pass destination tag as part of the address as per following sample:
+
+`{"amount":10000000,"address":"1EJKj147QmEzywLnLpuxSr6SoPr1p62VBX?dt=123456","currency":"XRP"}`
+
+in this case value of `dt` can be any integer.
+
+
 ## Withdraw (AUD)
 path: /fundtransfer/withdrawEFT
 
