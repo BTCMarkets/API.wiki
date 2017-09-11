@@ -45,3 +45,18 @@ sample success response:
 {"success":true,"errorCode":null,"errorMessage":null,"status":"Pending Authorization"}
 ```
 
+## Fund Transfer History 
+path: /fundtransfer/history
+method: http get
+
+Providing list of fund transfers 
+
+This is coming soon for preview. 
+
+
+
+
+
+
+
+
