@@ -118,7 +118,7 @@ Below are some limitations in the current fund transfer history API:
  
 2. For crypto withdrawals only the `address` field is returned. 
 
-Our engineering team will try to improve above limitations in the near future. 
+Our engineering team will try to address above limitations in the near future. 
 
 
 
