@@ -45,13 +45,81 @@ sample success response:
 {"success":true,"errorCode":null,"errorMessage":null,"status":"Pending Authorization"}
 ```
 
-## Fund Transfer History 
-path: /fundtransfer/history
-method: http get
+## Fund Transfer History
+* path: /fundtransfer/history
+* method: http GET
 
-Providing list of deposits and withdraws and with ability to paginate between records. 
+**Coming soon...**
 
-This is coming soon for preview. 
+Returns a list of deposits and withdraws for all crypto assets and fiat currencies and with ability to paginate between records. 
+
+#### Request params
+1. `limit`:  total number of records to return. 
+value is an integer value between 0 and 200 and is optional.
+2. `since`:  is a long integer value that is used for pagination and is the last record id retrieved from the previous API call. this parameter is optional.  
+3. `indexForward`: boolean value used to indicate whether to retrieve old records or newer records. this parameter is optional (default is false).
+
+#### Response params
+Below is a sample response:
+
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"fundTransfers":[
+{"status":"Complete","fundTransferId":2222,"description":"Withdraw AUD from [john.smith] to Bank, John Smith(BSB: 123456, Account: 12345678)","creationTime":1489922298280,"currency":"AUD","amount":500000000,"fee":0,"transferType":"WITHDRAW","errorMessage":null,"lastUpdate":1489922299280,"cryptoPaymentDetail":null}
+
+{"status":"Complete","fundTransferId":1111,"description":"BITCOIN Deposit, B 0.001","creationTime":1432410317609,"currency":"BTC","amount":1000000,"fee":0,"transferType":"DEPOSIT","errorMessage":null,"lastUpdate":1431510317627,"cryptoPaymentDetail":{"address":"1EJKj147QmEzywLnLpuxSr6SoPr1p62VBX","txId":"e03a9a4b5c557f6ee3400a29ff1475d1df73e9cddb48c2391abdc391d8c1504a"}}
+]}
+```
+
+#### Authentication
+This API call uses GET Http request so when signing the request at your end please make sure to add query string as per below:
+
+``` java
+String path = "/fundtransfer/history"; 
+String stringToSign = path + "\n";
+if (queryString != null) {
+    stringToSign += queryString + "\n";
+}
+stringToSign += timestamp + "\n";
+```
+
+below is a sample query string:
+String queryString = "limit=10&since=1&indexForward=true";
+
+You can also call the API without any of the above parameters and in this case queryString will be null and won't affect the signature. 
+
+
+#### Pagination
+Fund transfer history API allows for fetching new or old records given a cursor which is a useful method for retrieving data that changes in real time. 
+
+Please note that pagination for this API is slightly different to other APIs (e.g. order/history) and this change was made in order to improve how you can navigate between old and new records. 
+
+
+1. _Default API call:_ do not pass `"since"` or `"indexForward"`. you can specify `limit`.
+in this case most recent records are returned and records are always sorted with first record being newest record in the list.
+ 
+
+2. _Retrieving older records:_ 
+if you want to retrieve older records based on the first call then use the last record id (in this case fundtransferId) and pass it as `since` to the new API call with indexForward being `false`. 
+
+3. _Retrieving newer records:_ 
+if you want to retrieve newer records based on the first call then use the first record id (in this case fundtransferId) and pass it as `since` to the new API call with indexForward being `true`. 
+
+
+#### Fund transfer status 
+1. _Complete:_ confirmed and final transaction status
+1. _Cancelled:_ fund transfer has been cancelled (e.g. due to invalid address)
+1._ New:_ records with New status are in transition or are not complete. You can ignore any fund transfer with such status.  
+1. _Error:_ there has been an error processing the transfer.
+ 
+
+#### Additional notes
+Below are some limitations in the current fund transfer history API:
+1. For recent crypto deposits no detail is returned via this API (e.g. `address` and `txId` are null). 
+ 
+2. For crypto withdrawals only the `address` field is returned. 
+
+Our engineering team will try to improve above limitations in the near future. 
+
 
 
 
