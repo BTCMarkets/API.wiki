@@ -111,8 +111,11 @@ if you want to retrieve newer records based on the first call then use the first
 1._ New:_ records with New status are in transition or are not complete. You can ignore any fund transfer with such status.  
 1. _Error:_ there has been an error processing the transfer.
  
-
 #### Additional notes
+1. when passing `since` (e.g. since=100) all records greater than (when using `indexForward=true`) or less than (when using `indexForward=false`) record id of 100 are returned. The return result does not include record with id of 100.
+
+
+#### Limitations
 Below are some limitations in the current fund transfer history API:
 1. For recent crypto deposits no detail is returned via this API (e.g. `address` and `txId` are null). 
  
