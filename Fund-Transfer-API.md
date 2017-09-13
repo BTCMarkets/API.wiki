@@ -113,12 +113,11 @@ if you want to retrieve newer records based on the first call then use the first
  
 #### Additional notes
 1. when passing `since` (e.g. since=100) all records greater than (when using `indexForward=true`) or less than (when using `indexForward=false`) record id of 100 are returned. The return result does not include record with id of 100.
-
+2. Results are always sorted with first record being newest record in the list
 
 #### Limitations
 Below are some limitations in the current fund transfer history API:
 1. For recent crypto deposits no detail is returned via this API (e.g. `address` and `txId` are null). 
- 
 2. For crypto withdrawals only the `address` field is returned. 
 
 Our engineering team will try to address above limitations in the near future. 
