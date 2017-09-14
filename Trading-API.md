@@ -99,13 +99,6 @@ sample response:
 {"success":true,"errorCode":null,"errorMessage":null,"trades":[{"id":374367855,"creationTime":1492232900701,"price":159672000000,"volume":100000,"side":"Ask","fee":1357210,"orderId":374367838},{"id":229485482,"creationTime":1478837751322,"price":94299000000,"volume":100000,"side":"Bid","fee":801540,"orderId":229485469}]}
 ```
 
-## Create Batch orders
-
-http post
-
-path: /order/createBatch
-coming soon...
-
 
 ## Order detail
 path: /order/detail
