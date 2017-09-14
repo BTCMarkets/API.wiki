@@ -49,7 +49,7 @@ sample success response:
 * path: /fundtransfer/history
 * method: http GET
 
-**Coming soon...**
+**Coming soon (Preview)...**
 
 Returns a list of deposits and withdraws for all crypto assets and fiat currencies and with ability to paginate between records. 
 
