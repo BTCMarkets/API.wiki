@@ -20,6 +20,7 @@ Please note:
 * The clientRequestId is not currently used but must be specified. Any string is valid.
 * Price of $130 = 13000000000 (i.e x 100000000)
 * Volume of 1 BTC = 100000000 (i.e x 100000000)
+* When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".  
 
 sample request:
 ```json
