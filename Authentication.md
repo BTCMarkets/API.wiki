@@ -26,18 +26,18 @@ In this example the parameters used to calculate the signature are:
 
 2- Request body
 ```json
-{"currency":"AUD", "instrument":"BTC", "limit":"10"}
+{"currency":"AUD","instrument":"BTC","limit":10,"since":0}
 ```
 
 The string to sign is:
 
 ``
-'/order/history' + '\n' + '1378818710123' + '\n' + '{"currency":"AUD", "instrument":"BTC", "limit":"10"}'
+'/order/history' + '\n' + '1378818710123' + '\n' + '{"currency":"AUD","instrument":"BTC","limit":10,"since":0}'
 ``
  
 Note: if creating a signature for http GET method then post data will be null and therefore no need to add it to this string. 
 
-Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature:
+Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature: (sample signature format only)
 'bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=='
 
 
