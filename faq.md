@@ -6,7 +6,6 @@ We may decide to change those limits or add new ones depending on usage patterns
 
 ### Default limit: 25 calls per 10 seconds 
  
-* `/order/create`
 * `/order/open`
 * `/order/cancel`
 * `/order/detail`
@@ -18,6 +17,7 @@ We may decide to change those limits or add new ones depending on usage patterns
 
 ### Lower limit: 10 calls per 10 seconds 
 
+* `/order/create`
 * `/order/history`
 * `/order/trade/history`
 * `/account/tradingfee`
@@ -29,6 +29,7 @@ In case if your application is calling above APIs with higher rate then you will
 
 `Throttle limit exceeded.`
 
+If you have specific requirements please contact our support desk. 
 
 ## Why Do I Get a Cloudflare Message When Attempting To Access the API?
 
