@@ -34,3 +34,11 @@ If you have specific requirements please contact our support desk.
 ## Why Do I Get a Cloudflare Message When Attempting To Access the API?
 
 Make sure you have a valid user agent set in your code.
+
+## Why do some of my requests like order creation fail authentication while others do not?
+
+All numbers, specifically for price and volume, must be converted to an integer for use in API requests. The conversion is 100000000, or 1E8. For strongly typed programming languages, use of integer variable types is strongly recommended, as decimals will not be accepted by the API.
+
+## Why are the numbers returned by the API so large?
+
+The API does not use decimals, so the numbers returned are in the converted format mentioned in the question above.
