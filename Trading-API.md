@@ -116,6 +116,7 @@ sample request:
 ```json
 {"orderIds":[698068, 698771, 698825]}
 ```
+The value(s) for OrderIds must always be in the format of an array, even if only one ID is included.
 sample response:
 ```json
 {
