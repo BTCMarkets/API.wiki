@@ -1,5 +1,8 @@
 Covers all account related methods.
 
+## Number Conversion
+The numbers provided in the response for price and volume have been converted to an integer format. The conversion is 100000000, or 1E8. 
+
 ## Get account balance
 
 This method returns list of account balances per currency.
