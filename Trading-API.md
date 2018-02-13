@@ -11,6 +11,9 @@ Below is the list of possible order status values:
 * Fully Matched
 * Partially Matched
 
+## Number Conversion
+All numbers, specifically for price and volume, must be converted to an integer for use in Trading API requests. The conversion is 100000000, or 1E8. For strongly typed programming languages, use of integer variable types is strongly recommended, as decimals will not be accepted by the API.
+
 ## Create an order
 path: /order/create
 
@@ -111,8 +114,84 @@ http post
 sample request:
 
 ```json
-{"orderIds":[6840125478]}
+{"orderIds":[698068, 698771, 698825]}
 ```
-
+sample response:
+```json
+{
+  "success": true,
+  "errorCode": null,
+  "errorMessage": null,
+  "orders": [
+    {
+      "id": 698068,
+      "currency": "AUD",
+      "instrument": "ETH",
+      "orderSide": "Ask",
+      "ordertype": "Market",
+      "creationTime": 1516140997056,
+      "status": "Fully Matched",
+      "errorMessage": null,
+      "price": 1200000000,
+      "volume": 5000000,
+      "openVolume": 0,
+      "clientRequestId": null,
+      "trades": [
+        {
+          "id": 698080,
+          "creationTime": 1516140997301,
+          "description": null,
+          "price": 1200000000,
+          "volume": 5000000,
+          "side": "Ask",
+          "fee": 509999,
+          "orderId": 698068
+        }
+      ]
+    },
+    {
+      "id": 698771,
+      "currency": "AUD",
+      "instrument": "BTC",
+      "orderSide": "Bid",
+      "ordertype": "Limit",
+      "creationTime": 1516919450949,
+      "status": "Partially Matched",
+      "errorMessage": null,
+      "price": 2700000000,
+      "volume": 100000000,
+      "openVolume": 4400000,
+      "clientRequestId": null,
+      "trades": [
+        {
+          "id": 698935,
+          "creationTime": 1517808598156,
+          "description": null,
+          "price": 2700000000,
+          "volume": 95600000,
+          "side": "Bid",
+          "fee": 21940174,
+          "orderId": 698771
+        }
+      ]
+    },
+    {
+      "id": 698825,
+      "currency": "AUD",
+      "instrument": "BTC",
+      "orderSide": "Bid",
+      "ordertype": "Limit",
+      "creationTime": 1516923611252,
+      "status": "Placed",
+      "errorMessage": null,
+      "price": 2700000000,
+      "volume": 100000000,
+      "openVolume": 100000000,
+      "clientRequestId": null,
+      "trades": []
+    }
+  ]
+}
+```
 
 
