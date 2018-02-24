@@ -13,32 +13,38 @@ Below is an example of creating signature for order/history API.
 
 In this example the parameters used to calculate the signature are:
 
-1- URI
+1- Private (Secret) Key
+
+``
+werwerwerr5lkZyh7s8JjJMVh5ahd4HnFBR7o+ODQBSmj7DhTKF59fNsRVmYMMVHlTW7EdMhSJwwlbOEJaIpruQ==
+``
+
+2- URI
 
 ``
 /order/history
 ``
 
-2- current timestamp in milliseconds
+3- current timestamp in milliseconds
 ``
-1378818710123
+1519429556662
 ``
 
-2- Request body
+4- Request body
 ```json
-{"currency":"AUD","instrument":"BTC","limit":10,"since":0}
+'{"currency":"AUD","instrument":"BTC","limit":10,"since":null}'
 ```
 
 The string to sign is:
 
 ``
-'/order/history' + '\n' + '1378818710123' + '\n' + '{"currency":"AUD","instrument":"BTC","limit":10,"since":0}'
+'/order/history' + '\n' + '1519429556662' + '\n' + '{"currency":"AUD","instrument":"BTC","limit":10,"since":null}'
 ``
  
 Note: if creating a signature for http GET method then post data will be null and therefore no need to add it to this string. 
 
-Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature: (sample signature format only)
-'bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=='
+Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature: (sample signature only)
+'aHVFCu0qPPDe5OKhlHbp7dGI6X01dPLT51+eVr5o4lzkVxXe1UFtuaPCSP91kiznMf/2VVaYraHv7Q8atfd/EA=='
 
 
 Now we are ready to build a http request with all the headers and parameters required.
@@ -47,17 +53,19 @@ Now we are ready to build a http request with all the headers and parameters req
 * "Accept": "application/json"
 * "Accept-Charset": "UTF-8"
 * "Content-Type": "application/json"
-* "apikey": "your API key"
+* "apikey": "your public API key"
 * "timestamp": "timestamp used in above process to create the signature"
-* "signature": "bEDtDJnW0y/Ll4YZitxb+D5sTNnEpQKH67EJRCmQCqN9cvGiB8+IHzB7HjsOs3mSlxLmu4aiPDRpe9anuWzylw=="
+* "signature": "aHVFCu0qPPDe5OKhlHbp7dGI6X01dPLT51+eVr5o4lzkVxXe1UFtuaPCSP91kiznMf/2VVaYraHv7Q8atfd/EA=="
 
 ## Why Do I Get "authentication failed" Message?
 Please check the list below as failing to meet any one of those requirements can cause this error.
-* Secret key must be encoded to base64
+* Secret key must be decoded from base64
+* The signature is the HMAC encoded to base64.
 * Confirm public key and secret are correct by logging into your account and confirming the values are correct.
 * Timestamp/nonce is in milliseconds and therefore must be 13 digits long.
 * The computer executing your code should have it's time synced to a NTP (Network time protocol) server to ensure it doesn't fall out of sync with the API server. A variance of 30 seconds will cause the request to fail.
-* The order of post variables is important and must be exact otherwise an invalid HMAC will be created.
+* The order of POST variables is important and must exactly match the sample requests provided, otherwise an invalid HMAC will be created.
+  * Depending on your programming language, the JSON object used in your POST data may need to be converted to a string before sending the request so that the order of the variables is maintained. 
 * For POST requests including price or volume, numbers must be in the appropriate integer format using the 100000000 or 1E8 conversion factor.
 
 
