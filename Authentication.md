@@ -45,10 +45,13 @@ The string to sign is:
 Note: if creating a signature for http GET method then post data will be null and therefore no need to add it to this string. 
 
 Use HmacSHA512 algorithm in order to sign above string with your API private key which results in the following signature: (sample signature only)
+
+``
 'aHVFCu0qPPDe5OKhlHbp7dGI6X01dPLT51+eVr5o4lzkVxXe1UFtuaPCSP91kiznMf/2VVaYraHv7Q8atfd/EA=='
+``
 
 
-Now we are ready to build a http request with all the headers and parameters required.
+Now we are ready to build a http request with all the headers required.
 
 
 * "Accept": "application/json"
