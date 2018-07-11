@@ -1,17 +1,17 @@
 **[[Introduction]]**
 
-** [[Authentication]]**
+**[[Authentication]]**
 
-** [[Pagination]]**
+**[[Pagination]]**
 
-** [[Websocket]]**
+**[[Websocket]]**
 
-** [[Market Data API]]**
+**[[Market Data API]]**
 
-** [[Trading API]]**
+**[[Trading API]]**
 
-** [[Account API]]**
+**[[Account API]]**
 
-** [[Fund Transfer API]]**
+**[[Fund Transfer API]]**
 
-** [[faq]]**
+**[[faq]]**
