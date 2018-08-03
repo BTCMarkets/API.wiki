@@ -10,6 +10,8 @@
 
 **[[Trading API]]**
 
+**[[Transaction API]]**
+
 **[[Account API]]**
 
 **[[Fund Transfer API]]**
