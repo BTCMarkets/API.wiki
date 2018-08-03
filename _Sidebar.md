@@ -1,16 +1,16 @@
 **[[Introduction]]**
 
-**[[Authentication]]**
+**[[Authentication]]** UPDATED!
 
-**[[Pagination]]**
+**[[Pagination]]** NEW!
 
 **[[Websocket]]**
 
-**[[Market Data API]]**
+**[[Market Data API]]** NEW!
 
-**[[Trading API]]**
+**[[Trading API]]** NEW!
 
-**[[Transaction API]]**
+**[[Transaction API]]** NEW!
 
 **[[Account API]]**
 
