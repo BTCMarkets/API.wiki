@@ -196,4 +196,252 @@ sample response:
 }
 ```
 
+# v2
 
+## Open Orders
+
+http GET
+
+path: `/v2/order/open/{instrument}/{currency}`
+
+pagination: no
+
+sample request: `/v2/order/open/BTC/AUD`
+
+sample response:
+```json
+{
+    "success": true,
+    "errorCode": null,
+    "errorMessage": null,
+    "orders": [
+        {
+            "id": 702587,
+            "currency": "AUD",
+            "instrument": "BTC",
+            "orderSide": "Ask",
+            "ordertype": "Limit",
+            "creationTime": 1531518888090,
+            "status": "Placed",
+            "errorMessage": null,
+            "price": 998700000000,
+            "volume": 3000000,
+            "openVolume": 3000000,
+            "clientRequestId": null,
+            "trades": []
+        },
+        {
+            "id": 702590,
+            "currency": "AUD",
+            "instrument": "BTC",
+            "orderSide": "Ask",
+            "ordertype": "Limit",
+            "creationTime": 1531518897518,
+            "status": "Placed",
+            "errorMessage": null,
+            "price": 889800000000,
+            "volume": 4000000,
+            "openVolume": 4000000,
+            "clientRequestId": null,
+            "trades": []
+        }
+    ]
+}
+``` 
+
+## Order History
+
+http GET
+
+path: `/v2/order/history/{instrument}/{currency}`
+
+url parameters:
+* `indexForward`: Set to `true` to see orders more recent than the orderId in the `since` parameter, if a `since` parameter is used. Default is `false`. 
+* `limit`: Number of results to return per "page". If not provided, default is 200.
+* `since`: an orderId. If provided, and `indexForward` is `false`, returned results will be trades earlier than the trade id provided, non-inclusive. If `indexForward` is `true`, returned results will be trades after the orderId provided, non-inclusive.
+
+pagination: yes
+
+sample request: `/v2/order/history/BTC/AUD?limit=3&since=701336`
+
+sample response: 
+```json
+{
+    "success": true,
+    "errorCode": null,
+    "errorMessage": null,
+    "orders": [
+        {
+            "id": 701335,
+            "currency": "AUD",
+            "instrument": "BTC",
+            "orderSide": "Ask",
+            "ordertype": "Limit",
+            "creationTime": 1525903561732,
+            "status": "Fully Matched",
+            "errorMessage": null,
+            "price": 1000000000,
+            "volume": 100000000,
+            "openVolume": 0,
+            "clientRequestId": null,
+            "trades": [
+                {
+                    "id": 701347,
+                    "creationTime": 1525903561932,
+                    "description": null,
+                    "price": 2600000000,
+                    "volume": 100000000,
+                    "side": "Ask",
+                    "fee": 22099974,
+                    "orderId": 701335
+                }
+            ]
+        },
+        {
+            "id": 701308,
+            "currency": "AUD",
+            "instrument": "BTC",
+            "orderSide": "Ask",
+            "ordertype": "Limit",
+            "creationTime": 1525903341150,
+            "status": "Fully Matched",
+            "errorMessage": null,
+            "price": 1000000000,
+            "volume": 100000000,
+            "openVolume": 0,
+            "clientRequestId": null,
+            "trades": [
+                {
+                    "id": 701332,
+                    "creationTime": 1525903341371,
+                    "description": null,
+                    "price": 2600000000,
+                    "volume": 90000000,
+                    "side": "Ask",
+                    "fee": 19889976,
+                    "orderId": 701308
+                },
+                {
+                    "id": 701321,
+                    "creationTime": 1525903341349,
+                    "description": null,
+                    "price": 2700000000,
+                    "volume": 10000000,
+                    "side": "Ask",
+                    "fee": 2294997,
+                    "orderId": 701308
+                }
+            ]
+        },
+        {
+            "id": 701208,
+            "currency": "AUD",
+            "instrument": "BTC",
+            "orderSide": "Bid",
+            "ordertype": "Limit",
+            "creationTime": 1525899345980,
+            "status": "Fully Matched",
+            "errorMessage": null,
+            "price": 2700000000,
+            "volume": 100000000,
+            "openVolume": 0,
+            "clientRequestId": null,
+            "trades": [
+                {
+                    "id": 701316,
+                    "creationTime": 1525903341332,
+                    "description": null,
+                    "price": 2700000000,
+                    "volume": 10000000,
+                    "side": "Bid",
+                    "fee": 2294997,
+                    "orderId": 701208
+                },
+                {
+                    "id": 701298,
+                    "creationTime": 1525899507793,
+                    "description": null,
+                    "price": 2700000000,
+                    "volume": 90000000,
+                    "side": "Bid",
+                    "fee": 20654975,
+                    "orderId": 701208
+                }
+            ]
+        }
+    ],
+    "paging": {
+        "newer": "/v2/order/history/BTC/AUD?limit=3&since=701335&indexForward=true",
+        "older": "/v2/order/history/BTC/AUD?limit=3&since=701208&indexForward=false"
+    }
+}
+```
+## Trade History
+
+http GET
+
+path: `/v2/order/trade/history/{instrument}/{currency}`
+
+url parameters:
+* `indexForward`: Set to `true` to see orders more recent than the tradeId in the `since` parameter, if a `since` parameter is used. Default is `false`. 
+* `limit`: Number of results to return per "page". If not provided, default is 200.
+* `since`: an tradeId. If provided, and `indexForward` is `false`, returned results will be trades earlier than the trade id provided, non-inclusive. If `indexForward` is `true`, returned results will be trades after the tradeId provided, non-inclusive.
+
+pagination: yes
+
+sample request: `/v2/order/trade/history/BTC/AUD?limit=4&since=701333`
+
+sample response: 
+```json
+{
+    "success": true,
+    "errorCode": null,
+    "errorMessage": null,
+    "trades": [
+        {
+            "id": 701332,
+            "creationTime": 1525903341371,
+            "description": null,
+            "price": 2600000000,
+            "volume": 90000000,
+            "side": "Ask",
+            "fee": 19889976,
+            "orderId": 701308
+        },
+        {
+            "id": 701321,
+            "creationTime": 1525903341349,
+            "description": null,
+            "price": 2700000000,
+            "volume": 10000000,
+            "side": "Ask",
+            "fee": 2294997,
+            "orderId": 701308
+        },
+        {
+            "id": 701316,
+            "creationTime": 1525903341332,
+            "description": null,
+            "price": 2700000000,
+            "volume": 10000000,
+            "side": "Bid",
+            "fee": 2294997,
+            "orderId": 701208
+        },
+        {
+            "id": 701298,
+            "creationTime": 1525899507793,
+            "description": null,
+            "price": 2700000000,
+            "volume": 90000000,
+            "side": "Bid",
+            "fee": 20654975,
+            "orderId": 701208
+        }
+    ],
+    "paging": {
+        "newer": "/v2/order/trade/history/BTC/AUD?limit=4&since=701332&indexForward=true",
+        "older": "/v2/order/trade/history/BTC/AUD?limit=4&since=701298&indexForward=false"
+    }
+}
+```
