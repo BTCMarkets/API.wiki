@@ -93,7 +93,7 @@ sample response:
 }
 ```
 
-## trades:
+## Trades:
 
 path: `/v2/market/{instrument}/{currency}/trades`
 
@@ -148,5 +148,64 @@ sample response:
         "newer": "/v2/market/BTC/AUD/trades?limit=5&since=116082007&indexForward=true",
         "older": "/v2/market/BTC/AUD/trades?limit=5&since=116053310&indexForward=false"
     }
+}
+```
+
+## Historical Ticks:
+
+path: `/v2/market/{instrument}/{currency}/tickByTime/{[minute | hour | day]}`
+
+url parameters:
+* `limit`: Number of results to return per "page". If not provided, default is 3000.
+* `since`: a unix timestamp in milliseconds. If provided, and `indexForward` is `false`, returned results will be candles earlier than the timestamp provided, inclusive. If `indexForward` is `true`, returned results will be candles after the timestamp provided, inclusive.
+* `indexForward`: Set to `true` to see candles more recent than the timestamp in the `since` parameter, if a `since` parameter is used. Default is `false`. 
+* `sortForward`: Set to `true` to see the earliest candles first in the list of returned candles i.e. in chronological order. Default is `false`.
+
+pagination: yes
+
+sample request: `/v2/market/BTC/AUD/tickByTime/hour?since=1537671600000&limit=4&indexForward=true&sortForward=true`
+
+sample response:
+```json
+{
+    "success": true,
+    "paging": {
+        "newer": "/v2/market/BTC/AUD/tickByTime/hour?limit=4&sortForward=true&indexForward=true&since=1537682400000",
+        "older": "/v2/market/BTC/AUD/tickByTime/hour?limit=4&sortForward=true&since=1537671600000"
+    },
+    "ticks": [
+        {
+            "timestamp": 1537671600000,
+            "open": 908800000000,
+            "high": 909771000000,
+            "low": 906053000000,
+            "close": 906935000000,
+            "volume": 1113664994
+        },
+        {
+            "timestamp": 1537675200000,
+            "open": 908506000000,
+            "high": 909770000000,
+            "low": 906936000000,
+            "close": 909184000000,
+            "volume": 929443810
+        },
+        {
+            "timestamp": 1537678800000,
+            "open": 909187000000,
+            "high": 909600000000,
+            "low": 909187000000,
+            "close": 909596000000,
+            "volume": 215936611
+        },
+        {
+            "timestamp": 1537682400000,
+            "open": 909596000000,
+            "high": 909616000000,
+            "low": 907175000000,
+            "close": 907175000000,
+            "volume": 388776816
+        }
+    ]
 }
 ```
