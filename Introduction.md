@@ -11,5 +11,5 @@ If you have any feedback on the API please post a question in our support center
 
 
 ## Getting started
-Before using API please take some time to understand the authentication mechanism built into the API.  Some parts of the API require authentication and in those cases you will be required to register with BTC Markets and then generate a set of API keys.
+Before using API please take some time to understand the authentication mechanism built into the API.  Some parts of the API require authentication and in those cases you will be required to register with BTC Markets and then [generate a set of API keys](https://www.btcmarkets.net/account/apikey).
 
