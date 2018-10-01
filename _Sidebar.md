@@ -8,7 +8,7 @@
 
 **[[Market Data API]]** Updated 9/28
 
-**[[Trading API]]**
+**[[Trading API]]** Updated 10/1
 
 **[[Transaction API]]**
 
