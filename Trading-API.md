@@ -198,11 +198,13 @@ sample response:
 
 # v2
 
-## Open Orders
+## Open Orders - Updated 10/1/18
 
 http GET
 
-path: `/v2/order/open/{instrument}/{currency}`
+path: `/v2/order/open[/{instrument}/{currency}]`
+
+optional: To get all open orders, regardless of instrument and currency, simply leave them out of the path. See second example.
 
 pagination: no
 
@@ -248,6 +250,65 @@ sample response:
     ]
 }
 ``` 
+
+sample request: `/v2/order/open`
+
+sample response:
+```json
+{
+    "success": true,
+    "errorCode": null,
+    "errorMessage": null,
+    "orders": [
+        {
+            "id": 743363,
+            "currency": "AUD",
+            "instrument": "BTC",
+            "orderSide": "Ask",
+            "ordertype": "Limit",
+            "creationTime": 1535659048351,
+            "status": "Placed",
+            "errorMessage": null,
+            "price": 930706000000,
+            "volume": 8404360,
+            "openVolume": 8404360,
+            "clientRequestId": null,
+            "trades": []
+        },
+        {
+            "id": 743565,
+            "currency": "AUD",
+            "instrument": "ETH",
+            "orderSide": "Bid",
+            "ordertype": "Limit",
+            "creationTime": 1535660328066,
+            "status": "Placed",
+            "errorMessage": null,
+            "price": 34791000000,
+            "volume": 363507743,
+            "openVolume": 363507743,
+            "clientRequestId": null,
+            "trades": []
+        },
+        {
+            "id": 743614,
+            "currency": "AUD",
+            "instrument": "OMG",
+            "orderSide": "Bid",
+            "ordertype": "Limit",
+            "creationTime": 1535664937170,
+            "status": "Placed",
+            "errorMessage": null,
+            "price": 561000000,
+            "volume": 8429747727,
+            "openVolume": 8429747727,
+            "clientRequestId": null,
+            "trades": []
+        }
+    ]
+}
+
+```
 
 ## Order History
 
