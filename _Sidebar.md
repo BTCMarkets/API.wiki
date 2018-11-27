@@ -6,9 +6,9 @@
 
 **[[Websocket]]**
 
-**[[Market Data API]]** Updated 9/28
+**[[Market Data API]]** Updated 9/28/18
 
-**[[Trading API]]** Updated 10/1
+**[[Trading API]]** Updated 11/27/18
 
 **[[Transaction API]]**
 
