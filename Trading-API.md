@@ -25,7 +25,7 @@ Please note:
 * Price of $130 = 13000000000 (i.e x 100000000)
 * Volume of 1 BTC = 100000000 (i.e x 100000000)
 * When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".   
-* In case of placing Market orders, price is still required, however the price is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution. 
+* In case of placing **Market** orders, `price` is still required, however the price is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution. 
 * in the case of placing a **Stop Limit** order, the `ordertype` will be `"Stop Limit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`
 
 sample request:
