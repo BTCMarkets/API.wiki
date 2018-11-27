@@ -14,33 +14,54 @@ Below is the list of possible order status values:
 ## Number Conversion
 All numbers, specifically for price and volume, must be converted to an integer for use in Trading API requests. The conversion is 100000000, or 1E8. For strongly typed programming languages, use of integer or long integer variable types is strongly recommended, as decimals will not be accepted by the API.
 
-## Create an order
+## Create an order -UPDATED 11/27
+### Stop Limit orders can now be placed through the API
 path: /order/create
 
-http post
+http POST
 
 Please note:
 * The clientRequestId is not currently used but must be specified. Any string is valid.
 * Price of $130 = 13000000000 (i.e x 100000000)
 * Volume of 1 BTC = 100000000 (i.e x 100000000)
-* When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".  
-* All parameters are mandatory for this API. 
+* When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".   
 * In case of placing Market orders, price is still required, however the price is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution. 
+* in the case of placing a **Stop Limit** order, the `ordertype` will be `"Stop Limit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`
 
 sample request:
 ```json
-{"currency":"AUD","instrument":"BTC","price":13000000000,"volume":10000000,"orderSide":"Bid","ordertype":"Limit","clientRequestId":"abc-cdf-1000"}
+{
+  "currency": "AUD",
+  "instrument": "BTC",
+  "price": 13000000000,
+  "volume": 10000000,
+  "orderSide": "Bid",
+  "ordertype": "Limit",
+  "clientRequestId": "abc-cdf-1000"
+}
 ```
 
 sample success response:
 ```json
-{"success":true,"errorCode":null,"errorMessage":null,"id":100,"clientRequestId":"abc-cdf-1000"}
+{
+  "success": true,
+  "errorCode": null,
+  "errorMessage": null,
+  "id": 100,
+  "clientRequestId": "abc-cdf-1000"
+}
 ```
 
 sample error response
 
 ```json
-{"success":false,"errorCode":3,"errorMessage":"Invalid argument.","id":0,"clientRequestId":"abc-cdf-1000"}
+{
+  "success": false,
+  "errorCode": 3,
+  "errorMessage": "Invalid argument.",
+  "id": 0,
+  "clientRequestId": "abc-cdf-1000",
+}
 ```
 
 ## Cancel an order
