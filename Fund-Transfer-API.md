@@ -3,10 +3,15 @@ All numbers used specifically for price and volume, must be converted to an inte
 
 **Account or Routing numbers should not be converted.**
 
-## Withdraw (Crypto currencies)
+## Withdraw (Crypto currencies) - Updated 12/4/18
 path: /fundtransfer/withdrawCrypto
 
-http post
+http POST
+
+body parameters:
+* `amount`: The amount to transfer, following the number conversion policy at the tope of this page. **Required**
+* `address`: Your address on the network for the crypto provided in `currency`. **Required**
+* `currency`: The crypto you would like to withdraw. **Required**
 
 Please note that currently this call does not return the tx id of the withdrawal as this is just the submission of the request. The actual withdraw process is executed in a separate job.
 
@@ -24,7 +29,7 @@ sample success response:
 
 
 **Note: Destination tag for Ripple**
-When calling withdrawCrypto API for XRP, pass destination tag as part of the address as per following sample:
+When calling withdrawCrypto API for XRP, pass destination tag with `?dt={tag}` as part of the address as per following sample:
 
 `{"amount":10000000,"address":"1EJKj147QmEzywLnLpuxSr6SoPr1p62VBX?dt=123456","currency":"XRP"}`
 
