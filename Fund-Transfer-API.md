@@ -45,7 +45,7 @@ http POST
 This call does not return the tx id of the withdrawal as this is just the submission of the request. The actual withdraw process is executed in a separate job.
 
 **Note:** 
-Only withdrawal amounts up to 2 decimal places ($0.01) are allowed. After conversion, amounts must have increments of 1E6 (1000000) or larger; amounts cannot have digits other than 0 in the last 6 places, i.e. 123000000 is acceptable, but 123100000 is not. If the withdrawal amount sent is invalid because a converted amount would result in any AUD amounts less than $0.01, the following message will be returned by the API: `incorrect number of decimal points.`
+Only withdrawal amounts up to 2 decimal places ($0.01) are allowed. After conversion, amounts must have increments of 1E6 (1000000) or larger; amounts cannot have digits other than 0 in the last 6 places, i.e. `123000000` is acceptable, but `123100000` is not. If the withdrawal amount sent is invalid because a converted amount would result in any AUD amounts less than $0.01, the following message will be returned by the API: `incorrect number of decimal points.`
 
 Example: Withdraw $1000 to your ABC bank account
 
