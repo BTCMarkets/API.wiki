@@ -14,6 +14,6 @@
 
 **[[Account API]]**
 
-**[[Fund Transfer API]]** Updated 12/4/18
+**[[Fund Transfer API]]** Updated 12/17/18
 
 **[[FAQ]]**
