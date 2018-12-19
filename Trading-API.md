@@ -15,7 +15,7 @@ Below is the list of possible order status values:
 All numbers, specifically for price and volume, must be converted to an integer for use in Trading API requests. The conversion is 100000000, or 1E8. For strongly typed programming languages, use of integer or long integer variable types is strongly recommended, as decimals will not be accepted by the API.
 
 ## Create an order -UPDATED 11/27
-### Stop Limit orders can now be placed through the API
+### Stop Limit orders can now be placed through the API for all currencies
 path: /order/create
 
 http POST
