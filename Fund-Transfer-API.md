@@ -24,7 +24,19 @@ sample request:
 
 sample success response:
 ```json
-{"success":true,"errorCode":null,"errorMessage":null,"status":"Pending Authorization"}
+{
+  "success":true,
+  "errorCode":null,
+  "errorMessage":null,
+  "status":"Pending Authorization",
+  "fundTransferId":3333,
+  "description":"BTC withdraw from [john.smith] to Address: 1EJKj147QmEzywLnLpuxSr6SoPr1p62VBX amount: 0.10000000 fee: 
+  0.00000000",
+  "creationTime":1550268655538,
+  "currency":"XRP",
+  "amount":10000000,
+  "fee":0
+}
 ```
 
 
