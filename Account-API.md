@@ -22,6 +22,12 @@ Note: When building string to sign for authentication, do not add post data.
 
 This method returns the current trading fee for the user account for the given trading pair.
 
+We are laying the ground work for Maker/Taker fees. Currently they are not activated, hence the null value for `makerTradingFeeRate` and `takerTradingFreeRate`. Once Maker/Taker are put into production you will see corresponding values. 
+
 path: /account/{instrument}/{currency}/tradingfee
 
 accepts http GET only
+sample response 
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"tradingFeeRate":849999,"volume30Day":6778993802,"makerTradingFeeRate":null,"takerTradingFreeRate":null}
+```
