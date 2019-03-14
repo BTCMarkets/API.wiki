@@ -14,8 +14,9 @@ Below is the list of possible order status values:
 ## Number Conversion
 All numbers, specifically for price and volume, must be converted to an integer for use in Trading API requests. The conversion is 100000000, or 1E8. For strongly typed programming languages, use of integer or long integer variable types is strongly recommended, as decimals will not be accepted by the API.
 
-## Create an order -UPDATED 12/20
+## Create an order -UPDATED 03/14
 ### Stop Limit orders can now be placed through the API for all currencies
+### Stop orders and Take Profit orders can now be placed through the API for the BTC/AUD market
 path: /order/create
 
 http POST
@@ -27,6 +28,9 @@ Please note:
 * When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".   
 * In case of placing **Market** orders, `price` is still required, however the price is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution. 
 * In the case of placing a **Stop Limit** order, the `ordertype` will be `"Stop Limit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`.
+* In the case of placing a **Stop** order, the `ordertype` will be `"Stop"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`. When triggerPrice is reached, a market order will be executed. 
+* In the case of placing a **Take Profit** order, the `ordertype` will be `"Take Profit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`. When triggerPrice is reached, a market order will be executed.
+* For both `Stop` orders and `Take Profit` orders `price` is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution (same as for market orders).
 
 sample request:
 ```json
