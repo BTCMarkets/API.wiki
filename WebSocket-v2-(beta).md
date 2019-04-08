@@ -15,9 +15,47 @@ https://api.btcm.ngin.io/v2/market/active
 
 marketId format: `BTC-AUD`, `XRP-BTC`, etc. 
 
+
+### tick events
+
+sample event:
+
+```javscript
+{ marketId: 'BTC-AUD',
+  timestamp: '2019-04-08T18:56:17.405Z',
+  bestBid: '7309.12',
+  bestAsk: '7326.88',
+  lastPrice: '7316.81',
+  volume24h: '299.12936654',
+  messageType: 'tick' 
+}
+```
+Note: `messageType` is available in all messages and indicates what type of data to expect from the message.  
+
+### trade events
+In order to receive `trade` events please add `trade` to the list of channels when subscribing. 
+
+sample event:
+
+```javscript
+{ marketId: 'BTC-AUD',
+  timestamp: '2019-04-08T20:54:27.632Z',
+  tradeId: 3153171493,
+  price: '7370.11',
+  volume: '0.10901605',
+  messageType: 'trade' 
+}
+```
+
+### orderbook events
+In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing. 
+
+
+
 ### Sample code (javascript) 
 
-Below sample code connects to `tick` channel. 
+Below sample code connects to `tick` channel. The same code can be used to subscribe to other public channels including heartbeat. 
+
 
 ```javascript
 var socket = require('socket.io-client')(`https://socket.btcmarkets.net`, {
@@ -45,37 +83,6 @@ socket.on('message', function(data){
 });
 
 ```
-
-### Tick events
-
-```javscript
-{ marketId: 'BTC-AUD',
-  timestamp: '2019-04-08T18:56:17.405Z',
-  bestBid: '7309.12',
-  bestAsk: '7326.88',
-  lastPrice: '7316.81',
-  volume24h: '299.12936654',
-  messageType: 'tick' 
-}
-```
-Note: `messageType` is available in all messages and indicates what type of data to expect from the message.  
-
-### Trade events
-In order to receive `trade` events please add `trade` to the list of channels when subscribing. 
-
-```javscript
-{ marketId: 'BTC-AUD',
-  timestamp: '2019-04-08T20:54:27.632Z',
-  tradeId: 3153171493,
-  price: '7370.11',
-  volume: '0.10901605',
-  messageType: 'trade' 
-}
-```
-
-### Orderbook events
-In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing. 
-
 
 ### Authenticated events
 Receiving events about life cycle of your orders require sending authentication information when subscribing to events. The authentication is similar to public API authentication using your API key and secret. 
@@ -105,7 +112,7 @@ var request = {
     channels: ['orderChange', 'heartbeat'],
     key: key,
     signature: signature,
-    timestamp: timestamp 
+    timestamp: now 
 }
 
 socket.on('connect', function(){
@@ -125,7 +132,11 @@ function signMessage(secret, message) {
  
 ```
 
-Order change event:
+### orderChange events:
+
+Below are events that are published for order life cycle: 
+
+* Placed
 
 ``` javascript 
 { orderId: 79003,
@@ -138,6 +149,8 @@ Order change event:
 }
 ```
 
+* Fully Matched
+
 ```javscript 
 { orderId: 79033,
   type: 'Limit',
@@ -149,7 +162,7 @@ Order change event:
 }
 ``` 
 
-and another message type when order is cancelled:
+* Cancelled
 ```javscript 
 { orderId: 79003,
   type: 'Limit',
@@ -161,15 +174,47 @@ and another message type when order is cancelled:
 }
 ```
 
+* Partially Matched
+```javscript 
+{ orderId: 79003,
+  type: 'Limit',
+  openVolume: '1',
+  status: 'Partially Matched',
+  triggerStatus: '',
+  timestamp: '2019-04-08T20:41:41.857Z',
+  messageType: 'orderChange' 
+}
+```
+
+* Triggered
+This event is published when `Stop` or `Stop Limit` orders are triggered.
+
+```javscript 
+{ orderId: 7903,
+  type: 'Limit',
+  openVolume: '1.2',
+  status: 'Placed',
+  triggerStatus: 'Triggered',
+  timestamp: '2019-04-08T20:41:41.857Z',
+  messageType: 'orderChange' 
+}
+```
+
+### heartbeat event 
+
+
+
+### error handling 
+
+
 ### demo clients
 
-Java: `https://github.com/ngin-io/websocket-client-java`
-Javascript: `https://github.com/ngin-io/websocket-client-node`
+* Java: `https://github.com/ngin-io/websocket-client-java`
+* Javascript: `https://github.com/ngin-io/websocket-client-node`
 
 
 ### socket.io
-We recommend using socket.io client libraries when consuming this WebSocket feed: `https://socket.io/docs` 
-
+For ease of use and compatibility, we recommend using socket.io client libraries when integrating this WebSocket feed. Please refer to socket.io documentation for implementations in your preferred language:  `https://socket.io/docs` 
 
 
 
