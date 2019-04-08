@@ -28,7 +28,7 @@ var socket = require('socket.io-client')(`https://socket.btcmarkets.net`, {
 });
 
 var request = {
-    marketIds:[BTC-AUD],
+    marketIds:['BTC-AUD'],
     channels: ['tick', 'heartbeat']
 }
 
@@ -88,13 +88,12 @@ var socket = require('socket.io-client')('https://socket.btcmarkets.net', {
     secure: true,
     transports: ['websocket'],
     upgrade: false,
-    path: path
+    path: '/v2'
 });
 
 const now = Date.now();
 const strToSign =  "/users/self/subscribe" + "\n" + now;
 const signature = signMessage(secret, strToSign);
-request.timestamp = now;
 
 var request = {
     marketIds:['BTC-AUD'],
@@ -122,6 +121,18 @@ function signMessage(secret, message) {
 ```
 
 Order change event:
+
+``` javascript 
+{ orderId: 79003,
+  type: 'Limit',
+  openVolume: '1',
+  status: 'Placed',
+  triggerStatus: '',
+  timestamp: '2019-04-08T20:41:19.339Z',
+  messageType: 'orderChange' 
+}
+```
+
 ```javscript 
 { orderId: 79033,
   type: 'Limit',
