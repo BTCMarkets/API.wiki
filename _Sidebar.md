@@ -4,7 +4,7 @@
 
 **[[Pagination]]**
 
-** [[WebSocket-v2-(beta)]]**
+**[[WebSocket-v2-(beta)]]**
 
 **[[Websocket]]**
 
