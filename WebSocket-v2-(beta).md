@@ -235,7 +235,7 @@ This event is published when `Stop Limit` orders are triggered.
 Note: in case if two or more events are published by trading engine at the same time then only the last event is published. For instance in the case of a `Stop` order being triggered and matched at the same time then a single event is published.    
 
 
-### heartbeat event 
+### Heartbeat event 
 if you subscribe to `heartbeat` event then the server will send you a heartbeat event every 5 seconds. 
 
 heartbeat event:
@@ -247,7 +247,7 @@ heartbeat event:
 ```
 
 
-### error event 
+### Error event 
 In case of errors, a message type of `error` is published. 
 
 * Authentication error 
@@ -282,7 +282,7 @@ sample error events:
 ```
 
 
-### sample client code
+### Sample client code
 Below are working example of how to connect to this WebSocket feed in different languages: 
 
 * Java: [[https://github.com/ngin-io/websocket-client-java]]
