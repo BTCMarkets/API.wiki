@@ -13,7 +13,7 @@ The base url for WebSocket v2 is the same as `https://socket.btcmarkets.net`
 all active markets as per below:
 https://api.btcm.ngin.io/v2/market/active  
 
-marketId format: `BTC-AUD`
+marketId format: `BTC-AUD`, `XRP-BTC`, etc. 
 
 ### Sample code (javascript) 
 
@@ -24,7 +24,7 @@ var socket = require('socket.io-client')(`https://socket.btcmarkets.net`, {
     secure: true,
     transports: ['websocket'],
     upgrade: false,
-    path: path
+    path: '/v2'
 });
 
 var request = {
