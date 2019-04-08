@@ -55,7 +55,8 @@ socket.on('message', function(data){
   bestAsk: '7326.88',
   lastPrice: '7316.81',
   volume24h: '299.12936654',
-  messageType: 'tick' }
+  messageType: 'tick' 
+}
 ```
 Note: `messageType` is available in all messages and indicates what type of data to expect from the message.  
 
@@ -68,7 +69,8 @@ In order to receive `trade` events please add `trade` to the list of channels wh
   tradeId: 3153171493,
   price: '7370.11',
   volume: '0.10901605',
-  messageType: 'trade' }
+  messageType: 'trade' 
+}
 ```
 
 ### Orderbook events
