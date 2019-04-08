@@ -63,6 +63,8 @@ sample event:
 ### orderbook events
 In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing. The current orderbook event represents the latest orderbook state and maximum 50 bids and asks are included in each event. 
 
+For efficiency the `bids` and `asks` are are published as arrays of `tuples` representing `[price, volume]` for each order in the orderbook.  
+
 
 sample event:
 
@@ -81,7 +83,7 @@ sample event:
   messageType: 'orderbook' 
 }
 ```
-
+   
 ### Sample code (javascript) 
 
 Below sample code connects to `tick` channel. The same code can be used to subscribe to other public channels including heartbeat. 
