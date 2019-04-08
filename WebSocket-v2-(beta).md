@@ -123,6 +123,7 @@ Below is sample `javascript` code with authentication:
 
 ```javascript
 var crypto = require('crypto');
+var buffer = require("buffer");
 
 const key = 'your api key';
 const secret = 'your api key secret';
