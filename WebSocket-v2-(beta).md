@@ -1,7 +1,7 @@
 WebSocket feed provides real-time market data covering orderbook updates, order life cycle and trades. 
 
 ### Overview
-In order to start receiving real time messages, a connection needs to be made followed by a message to `subscribe` to channels and also marketIds you are interested. 
+In order to start receiving real time messages, a WebSocket connection needs to be made followed by a message to `subscribe` to channels and also marketIds you are interested in. 
   
 The base url for WebSocket v2 is the same as v1: `https://socket.btcmarkets.net`
 
@@ -10,10 +10,19 @@ The base url for WebSocket v2 is the same as v1: `https://socket.btcmarkets.net`
 
 
 ### MarketIds
-all active markets as per below:
+marketIds are used in order to filter events for only specific markets you are interested in.  
+
+You should be able to pass any active markets as per below:
 https://api.btcm.ngin.io/v2/market/active  
 
 marketId format: `BTC-AUD`, `XRP-BTC`, etc. 
+
+Note: marketIds are only applicable to public events (e.g. `tick`, `orderbook`, `trade`)
+
+### Message types   
+all messages published include a `json` attribute called `messageType` that represents type of event that is being received. 
+
+Those events include: `tick`, `trade`, `orderbook`, `orderChange`, `fundChange`, `error`, `heartbeat`
 
 
 ### tick events
@@ -48,9 +57,26 @@ sample event:
 ```
 
 ### orderbook events
-In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing. 
+In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing. The current orderbook event represents the latest orderbook state and maximum 50 bids and asks are included in each event. 
 
 
+sample event:
+
+```javascript
+{ marketId: 'BTC-AUD',
+  timestamp: '2019-04-08T22:23:37.643Z',
+  bids:
+   [ [ '7418.46', '0.04' ],
+     [ '7418.45', '0.56' ],
+     [ '7100', '0.01' ] ],
+  asks:
+   [ [ '7437.53', '0.76' ],
+     [ '7437.54', '0.3646349' ],
+     [ '7446.94', '0.6' ],
+     [ '7700', '0.1' ] ],
+  messageType: 'orderbook' 
+}
+```
 
 ### Sample code (javascript) 
 
