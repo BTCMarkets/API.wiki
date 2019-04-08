@@ -20,8 +20,7 @@ marketId format: `BTC-AUD`
 Below sample code connects to `tick` channel. 
 
 ```javascript
-
-var socket = require('socket.io-client')(baseUrl, {
+var socket = require('socket.io-client')(`https://socket.btcmarkets.net`, {
     secure: true,
     transports: ['websocket'],
     upgrade: false,
