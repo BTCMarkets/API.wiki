@@ -280,11 +280,11 @@ sample error events:
 ```
 
 
-### demo clients
+### sample client code
+Below are working example of how to connect to this WebSocket feed in different languages: 
 
 * Java: [[https://github.com/ngin-io/websocket-client-java]]
 * Javascript: [[https://github.com/ngin-io/websocket-client-node]]
-
 
 
 ### socket.io
