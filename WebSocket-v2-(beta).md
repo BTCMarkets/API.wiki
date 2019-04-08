@@ -3,7 +3,7 @@ WebSocket feed provides real-time market data covering orderbook updates, order 
 ### Overview
 In order to start receiving real time messages, a connection needs to be made followed by a message to `subscribe` to channels and also marketIds you are interested. 
   
-The base url for WebSocket v2 is the same as `https://socket.btcmarkets.net`
+The base url for WebSocket v2 is the same as v1: `https://socket.btcmarkets.net`
 
 ### Channels 
 `tick`, `trade`, `orderbook`, `orderChange`, `fundChange`, `heartbeat`
@@ -158,6 +158,8 @@ and another message type when order is cancelled:
 }
 ```
 
+### socket.io
+We recommend using socket.io client libraries when consuming this WebSocket feed: `https://socket.io/docs` 
 
 
 
