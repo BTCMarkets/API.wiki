@@ -282,13 +282,13 @@ sample error events:
 
 ### demo clients
 
-* Java: `https://github.com/ngin-io/websocket-client-java`
-* Javascript: `https://github.com/ngin-io/websocket-client-node`
+* Java: [[https://github.com/ngin-io/websocket-client-java]]
+* Javascript: [[https://github.com/ngin-io/websocket-client-node]]
 
 
 
 ### socket.io
-For ease of use and compatibility, we recommend using socket.io client libraries when integrating this WebSocket feed. Please refer to socket.io documentation for implementations in your preferred language:  `https://socket.io/docs` 
+For ease of use and compatibility, we recommend using socket.io client libraries when integrating this WebSocket feed. Please refer to socket.io documentation for implementations in your preferred language:  [[https://socket.io/docs]] 
 
 
 
