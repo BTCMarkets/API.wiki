@@ -164,9 +164,9 @@ function signMessage(secret, message) {
  
 ```
 
-### orderChange events:
+### Order life cycle events
 
-Below are events that are published for order life cycle: 
+Below are events that are published for every step of order processing. 
 
 * Placed
 
@@ -281,7 +281,6 @@ sample error events:
 }
 ```
 
-
 ### Sample client code
 Below are working example of how to connect to this WebSocket feed in different languages: 
 
@@ -292,7 +291,10 @@ Below are working example of how to connect to this WebSocket feed in different 
 ### socket.io
 For ease of use and compatibility, we recommend using socket.io client libraries when integrating this WebSocket feed. Please refer to socket.io documentation for implementations in your preferred language:  [[https://socket.io/docs]] 
 
+### Rate limit
+New connections (and also sending subscription message) to the WebSocket feed are rate limited to 3 attempts per 10 seconds per IP. 
 
 
-
-
+### Connection issues
+From time to time your WebSocket connection may be disconnected (e.g. as we upgrade software on our servers). We recommend refreshing your connection every 24 hours or in case if the connection drops out. 
+ 
