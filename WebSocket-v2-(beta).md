@@ -19,10 +19,14 @@ marketId format: `BTC-AUD`, `XRP-BTC`, etc.
 
 Note: marketIds are only applicable to public events (e.g. `tick`, `orderbook`, `trade`)
 
+
 ### Message types   
 all messages published include a `json` attribute called `messageType` that represents type of event that is being received. 
 
 Those events include: `tick`, `trade`, `orderbook`, `orderChange`, `fundChange`, `error`, `heartbeat`
+
+### Subscribe 
+sending `subscribe` message allows you to start receiving events for the specified channels and marketIds.  If you need to change subscription then simply send a new `subscribe` message with new channel names and marketIds.  
 
 
 ### tick events
@@ -213,7 +217,7 @@ Below are events that are published for order life cycle:
 ```
 
 * Triggered
-This event is published when `Stop` or `Stop Limit` orders are triggered.
+This event is published when `Stop Limit` orders are triggered.
 
 ```javscript 
 { orderId: 7903,
@@ -226,17 +230,61 @@ This event is published when `Stop` or `Stop Limit` orders are triggered.
 }
 ```
 
+Note: in case if two or more events are published by trading engine at the same time then only the last event is published. For instance in the case of a `Stop` order being triggered and matched at the same time then a single event is published.    
+
+
 ### heartbeat event 
+if you subscribe to `heartbeat` event then the server will send you a heartbeat event every 5 seconds. 
+
+heartbeat event:
+``` javascript
+{ messageType: 'heartbeat',
+  channels: [ 'orderChange', 'tick', 'heartbeat' ],
+  marketIds: [ 'BTC-AUD', 'XRP-BTC' ] 
+}
+```
 
 
+### error event 
+In case of errors, a message type of `error` is published. 
 
-### error handling 
+* Authentication error 
+* Invalid input error 
+* Internal server error
+* Throttle error
+
+sample error events:
+
+* Invalid Channel names 
+```javascript 
+{ messageType: 'error',
+  code: 3,
+  message: 'invalid channel names' 
+}
+```
+
+* Invalid MarketIds 
+```javascript 
+{ messageType: 'error',
+  code: 3,
+  message: 'invalid marketIds' 
+}
+```
+
+* Authentication error
+``` javascript 
+{ messageType: 'error',
+  code: 1,
+  message: 'authentication failed. invalid key' 
+}
+```
 
 
 ### demo clients
 
 * Java: `https://github.com/ngin-io/websocket-client-java`
 * Javascript: `https://github.com/ngin-io/websocket-client-node`
+
 
 
 ### socket.io
