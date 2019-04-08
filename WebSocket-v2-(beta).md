@@ -83,6 +83,9 @@ Receiving events about life cycle of your orders require sending authentication 
 Below is sample node.js code with authentication:
 
 ```javascript
+var crypto = require('crypto');
+var buffer = require("buffer");
+
 const key = 'your api key';
 const secret = 'your api key secret';
 
@@ -158,8 +161,15 @@ and another message type when order is cancelled:
 }
 ```
 
+### demo clients
+
+Java: `https://github.com/ngin-io/websocket-client-java`
+Javascript: `https://github.com/ngin-io/websocket-client-node`
+
+
 ### socket.io
 We recommend using socket.io client libraries when consuming this WebSocket feed: `https://socket.io/docs` 
+
 
 
 
