@@ -21,15 +21,16 @@ Note: marketIds are only applicable to public events (e.g. `tick`, `orderbook`, 
 
 
 ### Message types   
-all messages published include a `json` attribute called `messageType` that represents type of event that is being received. 
+All messages published include a `json` attribute called `messageType` that represents type of event that is being received. 
 
-Those events include: `tick`, `trade`, `orderbook`, `orderChange`, `fundChange`, `error`, `heartbeat`
+Those message types events include: `tick`, `trade`, `orderbook`, `orderChange`, `fundChange`, `error`, `heartbeat`
 
 ### Subscribe 
 sending `subscribe` message allows you to start receiving events for the specified channels and marketIds.  If you need to change subscription then simply send a new `subscribe` message with new channel names and marketIds.  
 
 
-### tick events
+### Tick event
+The `tick` event is published every time `lastPrice`, `bestBid` or `bestAsk` is updated for a market which is the result of orderbook changes or trade matches.  
 
 sample event:
 
@@ -43,10 +44,9 @@ sample event:
   messageType: 'tick' 
 }
 ```
-Note: `messageType` is available in all messages and indicates what type of data to expect from the message.  
 
-### trade events
-In order to receive `trade` events please add `trade` to the list of channels when subscribing. 
+### Trade event
+In order to receive `trade` events please add `trade` to the list of channels when subscribing via WebSocket. 
 
 sample event:
 
@@ -60,10 +60,10 @@ sample event:
 }
 ```
 
-### orderbook events
-In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing. The current orderbook event represents the latest orderbook state and maximum 50 bids and asks are included in each event. 
+### Orderbook event
+In order to receive `orderbook` events please add `orderbook` to the list of channels when subscribing via WebSocket. The current orderbook event represents the latest orderbook state and maximum 50 bids and asks are included in each event. 
 
-For efficiency the `bids` and `asks` are are published as arrays of `tuples` representing `[price, volume]` for each order in the orderbook.  
+For efficiency the `bids` and `asks` are are published as arrays of `tuples` representing `[price, volume]` each order in the orderbook.  
 
 
 sample event:
@@ -84,7 +84,7 @@ sample event:
 }
 ```
    
-### Sample code (javascript) 
+### Sample WebSocket client code (javascript) 
 
 Below sample code connects to `tick` channel. The same code can be used to subscribe to other public channels including heartbeat. 
 
@@ -117,13 +117,12 @@ socket.on('message', function(data){
 ```
 
 ### Authenticated events
-Receiving events about life cycle of your orders require sending authentication information when subscribing to events. The authentication is similar to public API authentication using your API key and secret. 
+Receiving events about life cycle of your orders require sending authentication information when subscribing to events. The authentication is similar to public trading API authentication using your API key and secret to sign  the message when subscribing via WebSocket. 
 
-Below is sample node.js code with authentication:
+Below is sample `javascript` code with authentication:
 
 ```javascript
 var crypto = require('crypto');
-var buffer = require("buffer");
 
 const key = 'your api key';
 const secret = 'your api key secret';
