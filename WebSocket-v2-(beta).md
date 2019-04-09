@@ -5,17 +5,26 @@ In order to start receiving real time messages, a WebSocket connection needs to 
   
 The base url for WebSocket v2 is the same as v1: `https://socket.btcmarkets.net`
 
+### Improvements in v2
+WebSocket v2 provides a number of improvements including:  
+* Authenticated channels: allows individual traders to receive notifications for life cycle of an order including placement, cancellation, matching and triggering
+* Channel subscription: allows for easier and more flexible integration and messaging 
+* Standard data and json format. e.g. ISO date and time 
+* Error handling: publishing error messages for better error management   
+* Heartbeat message: helps client applications to better managing connections
+
+
 ### Channels 
 `tick`, `trade`, `orderbook`, `orderChange`, `fundChange`, `heartbeat`
 
 
 ### MarketIds
-marketIds are used in order to filter events for only specific markets you are interested in.  
+Market ids represent a market and are used in order to filter events for only specific markets you are interested in.  
 
 You should be able to pass any active markets as per below:
 https://api.btcm.ngin.io/v2/market/active  
 
-marketId format: `BTC-AUD`, `XRP-BTC`, etc. 
+Format: `BTC-AUD`, `XRP-BTC`, etc. 
 
 Note: marketIds are only applicable to public events (e.g. `tick`, `orderbook`, `trade`)
 
