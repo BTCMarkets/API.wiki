@@ -7,12 +7,12 @@ The endpoint for WebSocket v2 is: `wss://socket.btcmarkets.net/v2`
 
 ### Improvements in v2
 WebSocket v2 provides a number of improvements including:  
-* Authenticated channels: allows individual traders to receive notifications for life cycle of an order including placement, cancellation, matching and triggering
-* Channel subscription: allows for easier and more flexible integration and messaging 
-* Standard data and json format. e.g. ISO date and time 
-* Error handling: publishing error messages for better error management   
+* Authenticated channels: allows individual traders to receive notifications for changing life cycle of an order including placement, cancellation, matching and triggering
+* Channel subscription: allows for easier and more flexible integration using a single WebSocket connection 
+* Better data model and json format. e.g. ISO date and time 
+* Error handling: publishing error messages in case of issues (e.g. authentication error)   
 * Heartbeat message: helps client applications to better managing connections
-* Using standard WebSocket instead of socket.io
+* Using standard WebSocket instead of specific socket.io implementation 
 
 
 ### Channels 
@@ -245,6 +245,7 @@ heartbeat event:
 }
 ```
 
+Note: Once a new subscription request is confirmed, a single `heartbeat` event is published to the client in order to confirm the connection working. This is regardless of requesting to subscribe to `heartbeat` channel.   
 
 ### Error event 
 In case of errors, a message type of `error` is published. 
