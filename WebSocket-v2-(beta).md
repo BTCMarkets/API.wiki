@@ -3,7 +3,7 @@ WebSocket feed provides real-time market data covering orderbook updates, order 
 ### Overview
 In order to start receiving real time messages, a WebSocket connection needs to be made followed by a message to `subscribe` to channels and also marketIds you are interested in. 
   
-The base url for WebSocket v2 is the same as v1: `https://socket.btcmarkets.net`
+The endpoint for WebSocket v2 is: `wss://socket.btcmarkets.net/v2`
 
 ### Improvements in v2
 WebSocket v2 provides a number of improvements including:  
@@ -12,6 +12,7 @@ WebSocket v2 provides a number of improvements including:
 * Standard data and json format. e.g. ISO date and time 
 * Error handling: publishing error messages for better error management   
 * Heartbeat message: helps client applications to better managing connections
+* Using standard WebSocket instead of socket.io
 
 
 ### Channels 
@@ -99,27 +100,20 @@ Below sample code connects to `tick` channel. The same code can be used to subsc
 
 
 ```javascript
-var socket = require('socket.io-client')(`https://socket.btcmarkets.net`, {
-    secure: true,
-    transports: ['websocket'],
-    upgrade: false,
-    path: '/v2'
-});
+const WebSocket = require('ws');
+const ws = new WebSocket('wss://socket.btcmarkets.net/v2');
 
 var request = {
-    marketIds:['BTC-AUD'],
-    channels: ['tick', 'heartbeat']
+    marketIds:marketIds,
+    channels: channels,
+    messageType: 'subscribe'
 }
 
-socket.on('connect', function(){
-    socket.emit('subscribe', request);
+ws.on('open', function open() {
+    ws.send(JSON.stringify(request));
 });
 
-socket.on('error', function(err){
-    console.log(err);
-});
-
-socket.on('message', function(data){
+ws.on('message', function incoming(data) {
     console.log(data);
 });
 
@@ -131,18 +125,13 @@ Receiving events about life cycle of your orders require sending authentication 
 Below is sample `javascript` code with authentication:
 
 ```javascript
-var crypto = require('crypto');
-var buffer = require("buffer");
+const crypto = require('crypto');
+const WebSocket = require('ws');
 
 const key = 'your api key';
 const secret = 'your api key secret';
 
-var socket = require('socket.io-client')('https://socket.btcmarkets.net', {
-    secure: true,
-    transports: ['websocket'],
-    upgrade: false,
-    path: '/v2'
-});
+const ws = new WebSocket('wss://socket.btcmarkets.net/v2');
 
 const now = Date.now();
 const strToSign =  "/users/self/subscribe" + "\n" + now;
@@ -153,19 +142,20 @@ var request = {
     channels: ['orderChange', 'heartbeat'],
     key: key,
     signature: signature,
-    timestamp: now 
+    timestamp: now,
+    messageType: 'subscribe'
 }
 
-socket.on('connect', function(){
-    socket.emit('subscribe', request);
+ws.on('open', function open() {
+    ws.send(JSON.stringify(request));
 });
 
-socket.on('message', function(data){
+ws.on('message', function incoming(data) {
     console.log(data);
 });
 
 function signMessage(secret, message) {
-    var key = Buffer(secret, 'base64');
+    var key = Buffer.from(secret, 'base64');
     var hmac = crypto.createHmac('sha512', key);
     var signature = hmac.update(message).digest('base64');
     return signature;
@@ -296,9 +286,6 @@ Below are working example of how to connect to this WebSocket feed in different 
 * Java: [[https://github.com/ngin-io/websocket-client-java]]
 * Javascript: [[https://github.com/ngin-io/websocket-client-node]]
 
-
-### socket.io
-For ease of use and compatibility, we recommend using socket.io client libraries when integrating this WebSocket feed. Please refer to socket.io documentation for implementations in your preferred language:  [[https://socket.io/docs]] 
 
 ### Rate limit
 New connections (and also sending subscription message) to the WebSocket feed are rate limited to 3 attempts per 10 seconds per IP. 
