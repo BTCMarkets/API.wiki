@@ -4,9 +4,9 @@
 
 **[[Pagination]]**
 
-**[[WebSocket v2(beta)]]**
+[**WebSocket v2 (beta)**](https://github.com/BTCMarkets/API/wiki/WebSocket-v2-(beta))
 
-**[[Websocket v1]]**
+[**WebSocket v1**](https://github.com/BTCMarkets/API/wiki/Websocket)
 
 **[[Market Data API]]** Updated 9/28/18
 
