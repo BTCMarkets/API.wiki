@@ -4,9 +4,9 @@
 
 **[[Pagination]]**
 
-**[[WebSocket-v2-(beta)]]**
+**[[WebSocket v2(beta)]]**
 
-**[[Websocket]]**
+**[[Websocket v1]]**
 
 **[[Market Data API]]** Updated 9/28/18
 
