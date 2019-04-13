@@ -165,7 +165,8 @@ function signMessage(secret, message) {
 
 ### Order life cycle events
 
-Below are events that are published for every step of order processing. 
+Below are events that are published for every step of order processing.  
+
 
 * Placed
 
@@ -175,6 +176,7 @@ Below are events that are published for every step of order processing.
   openVolume: '1',
   status: 'Placed',
   triggerStatus: '',
+  trades: [], 
   timestamp: '2019-04-08T20:41:19.339Z',
   messageType: 'orderChange' 
 }
@@ -188,6 +190,13 @@ Below are events that are published for every step of order processing.
   openVolume: '0',
   status: 'Fully Matched',
   triggerStatus: '',
+  trades: [{  
+     tradeId:31727,
+     price":'0.1634',
+     volume":'10',
+     fee:'0.001',
+     liquidityType:'Taker'
+   }],
   timestamp: '2019-04-08T20:50:39.658Z',
   messageType: 'orderChange' 
 }
@@ -200,6 +209,7 @@ Below are events that are published for every step of order processing.
   openVolume: '1',
   status: 'Cancelled',
   triggerStatus: '',
+  trades: [],  
   timestamp: '2019-04-08T20:41:41.857Z',
   messageType: 'orderChange' 
 }
@@ -212,6 +222,13 @@ Below are events that are published for every step of order processing.
   openVolume: '1',
   status: 'Partially Matched',
   triggerStatus: '',
+  trades: [{  
+     tradeId:31927,
+     price:"0.1634',
+     volume:"5',
+     fee:'0.001',
+     liquidityType:'Taker'
+  }]
   timestamp: '2019-04-08T20:41:41.857Z',
   messageType: 'orderChange' 
 }
@@ -226,12 +243,21 @@ This event is published when `Stop Limit` orders are triggered.
   openVolume: '1.2',
   status: 'Placed',
   triggerStatus: 'Triggered',
+  trades: [],
   timestamp: '2019-04-08T20:41:41.857Z',
   messageType: 'orderChange' 
 }
 ```
 
-Note: in case if two or more events are published by trading engine at the same time then only the last event is published. For instance in the case of a `Stop` order being triggered and matched at the same time then a single event is published.    
+Notes: 
+
+* `Fully Matched` and 'Partially Matched' events also include a list of trades that are the result of trade execution for that specific instance.  
+
+* In case if two or more events are published by trading engine at the same time then only the last event is published. For instance in the case of a `Stop` order being triggered and matched at the same time then a single event is published.    
+
+
+### Fund transfer events 
+Those events are published when deposit or withdraws of funds are requested by a user or approved by the system (and result in balance updates). Channel name used is `fundChange`. 
 
 
 ### Heartbeat event 
