@@ -172,6 +172,8 @@ Below are events that are published for every step of order processing.
 
 ``` javascript 
 { orderId: 79003,
+  marketId: 'BTC-AUD',
+  side: 'Bid',
   type: 'Limit',
   openVolume: '1',
   status: 'Placed',
@@ -186,6 +188,8 @@ Below are events that are published for every step of order processing.
 
 ```javscript 
 { orderId: 79033,
+  marketId: 'BTC-AUD',
+  side: 'Bid',
   type: 'Limit',
   openVolume: '0',
   status: 'Fully Matched',
@@ -205,6 +209,8 @@ Below are events that are published for every step of order processing.
 * Cancelled
 ```javscript 
 { orderId: 79003,
+  marketId: 'BTC-AUD',
+  side: 'Bid',
   type: 'Limit',
   openVolume: '1',
   status: 'Cancelled',
@@ -218,6 +224,8 @@ Below are events that are published for every step of order processing.
 * Partially Matched
 ```javscript 
 { orderId: 79003,
+  marketId: 'BTC-AUD',
+  side: 'Bid',
   type: 'Limit',
   openVolume: '1',
   status: 'Partially Matched',
@@ -239,6 +247,8 @@ This event is published when `Stop Limit` orders are triggered.
 
 ```javscript 
 { orderId: 7903,
+  marketId: 'BTC-AUD',
+  side: 'Bid',
   type: 'Limit',
   openVolume: '1.2',
   status: 'Placed',
