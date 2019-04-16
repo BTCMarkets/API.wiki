@@ -1,5 +1,7 @@
 WebSocket feed provides real-time market data covering orderbook updates, order life cycle and trades. 
 
+note: This will remain beta version for a few weeks before it's released around April 2019. 
+
 ### Overview
 In order to start receiving real time messages, a WebSocket connection needs to be made followed by a message to `subscribe` to channels and also marketIds you are interested in. 
   
