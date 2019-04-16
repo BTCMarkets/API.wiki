@@ -282,6 +282,9 @@ Those events are published when deposit or withdraws of funds are requested by a
 }
 ```
 
+Note: status of a withdraw request is `Pending Authorization` when it's requested in the first place and before it becomes `Complete`.  
+
+
 ### Heartbeat event 
 if you subscribe to `heartbeat` event then the server will send you a heartbeat event every 5 seconds. 
 
