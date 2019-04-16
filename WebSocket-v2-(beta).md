@@ -269,6 +269,18 @@ Notes:
 ### Fund transfer events 
 Those events are published when deposit or withdraws of funds are requested by a user or approved by the system (and result in balance updates). Channel name used is `fundChange`. 
 
+```javscript
+{
+  fundtransferId: 276811,
+  type: 'Deposit',
+  status: 'Complete',
+  timestamp: '2019-04-16T01:38:02.931Z',
+  amount: '0.001',
+  currency: 'BTC',
+  fee: '0',
+  messageType: 'fundChange'
+}
+```
 
 ### Heartbeat event 
 if you subscribe to `heartbeat` event then the server will send you a heartbeat event every 5 seconds. 
@@ -322,7 +334,7 @@ Below are working example of how to connect to this WebSocket feed in different 
 
 * Java: [[https://github.com/ngin-io/websocket-client-java]]
 * Javascript: [[https://github.com/ngin-io/websocket-client-node]]
-
+* Python: [[https://github.com/ngin-io/websocket-client-python]]
 
 ### Rate limit
 New connections (and also sending subscription message) to the WebSocket feed are rate limited to 3 attempts per 10 seconds per IP. 
