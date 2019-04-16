@@ -4,7 +4,7 @@
 
 **[[Pagination]]**
 
-[**WebSocket v2 (beta)**](https://github.com/BTCMarkets/API/wiki/WebSocket-v2)
+[**WebSocket v2**](https://github.com/BTCMarkets/API/wiki/WebSocket-v2)
 
 [**WebSocket v1**](https://github.com/BTCMarkets/API/wiki/Websocket)
 
