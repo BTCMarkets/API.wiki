@@ -292,13 +292,32 @@ if you subscribe to `heartbeat` event then the server will send you a heartbeat 
 
 heartbeat event:
 ``` javascript
-{ messageType: 'heartbeat',
-  channels: [ 'orderChange', 'tick', 'heartbeat' ],
-  marketIds: [ 'BTC-AUD', 'XRP-BTC' ] 
+{
+  messageType: 'heartbeat',
+  channels: [
+    {
+      name: 'orderChange'
+    },
+    {
+      name: 'orderbook',
+      marketIds: [
+        'BTC-AUD',
+        'XRP-AUD'
+      ]
+    },
+    {
+      name: 'heartbeat'
+    }
+  ]
 }
 ```
 
 Note: Once a new subscription request is confirmed, a single `heartbeat` event is published to the client in order to confirm the connection working. This is regardless of requesting to subscribe to `heartbeat` channel.   
+
+### Advanced subscription message types
+Whilst sending `subscribe` message works in most situations, however you may need to have the flexibility to add or remove subscriptions instead of subscribing to all channels/markets at the same time.
+
+In those situations send the same subscription message (all rules applies for authentication, marketIds, etc) and the message type will be `addSubscription` or `removeSubscription`. If you need to remove subscription for all markets fo a given channel, just send empty list of marketIds. 
 
 ### Error event 
 In case of errors, a message type of `error` is published. 
