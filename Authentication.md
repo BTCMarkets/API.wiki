@@ -71,7 +71,7 @@ werwerwerr5lkZyh7s8JjJMVh5ahd4HnFBR7o+ODQBSmj7DhTKF59fNsRVmYMMVHlTW7EdMhSJwwlbOE
 The string to sign is:
 
 ``
-'/account/balance' + '\n' + indexForward=true&limit=10&since=698825 + '\n' + '1519429556662' + '\n'
+'/v2/order/trade/history/ETH/AUD' + '\n' + indexForward=true&limit=10&since=698825 + '\n' + '1519429556662' + '\n'
 ``
  
 Note: if creating a signature for http GET method then post data will be null and therefore no need to add it to this string. 
