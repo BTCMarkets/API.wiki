@@ -4,7 +4,7 @@ Users can call any public or private APIs and below limits are enforced. For pri
 
 We may decide to change those limits or add new ones depending on usage patterns and traffic.  
 
-### Default limit: 25 calls per 10 seconds 
+### Default limit: 50 calls per 10 seconds 
  
 * `/order/open`
 * `/order/cancel`
@@ -15,7 +15,7 @@ We may decide to change those limits or add new ones depending on usage patterns
 * `/market/{instrument}/{currency}/orderbook`
 * `/market/{instrument}/{currency}/trades`
 
-### Lower limit: 10 calls per 10 seconds 
+### Lower limit: 20 calls per 10 seconds 
 
 * `/order/create`
 * `/order/history`
