@@ -42,3 +42,28 @@ All numbers, specifically for price and volume, must be converted to an integer 
 ## Why are the numbers returned by the API so large?
 
 The API does not use decimals, so the numbers returned are in the converted format mentioned in the question above.
+
+
+## Error handling 
+All API calls return the following 3 attributes as part of the response:
+`success`, `errorCode`, `errorMessage` 
+
+`success` is a boolean attribute and represents if the API call was successful or not. If it's `true` then `errorCode` and `errorMessage` will be null. When `success` is `false` then `errorCode` and `errorMessage` attributes should have values as per below: 
+
+### list of error codes  
+`errorCode` is an integer number with the following values
+
+* **1**: Authentication errors (see [authentication](https://github.com/BTCMarkets/API/wiki/Authentication) for more detail)    
+* **2**: Authorization errors (your api key is does not have enough permission to access specific resource)
+* **3**: Input validation errors (e.g. `invalid amount` or order type or currency input)
+* **4**: Insufficient funds 
+* **5**: Internal server errors (error happed at BTC Markets' servers)
+* **6**: Throttle error (see [call limits](https://github.com/BTCMarkets/API/wiki/faq#are-there-any-restrictions-on-api-calls) for more detail)
+* **7**: Resource not found 
+
+In above cases, the `errorMessage` attribute provides more detail about the underlying issue (e.g. in case of authentication issue due to the requesting sending an invalid time stamp, you will get appropriate message that can be useful for troubleshooting) 
+
+
+
+
+
