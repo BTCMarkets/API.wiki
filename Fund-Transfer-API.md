@@ -150,6 +150,20 @@ Below are some limitations in the current fund transfer history API:
 Our engineering team will try to address above limitations in the near future. 
 
 
+## Get deposit address - Updated 05/22/19
+path: /v2/fundtransfer/deposit/address/{currency}
+
+http GET
+
+This API will generate deposit address for the given currency. It works the same as the website (e.g. for XRP currency a destination tag is added).   
+
+Sample response:
+
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"address":"rU7xJs7QmjbiyxpEozNYUFQxaRD5kueY7z?dt=100000001","currency":"XRP"}
+```
+ 
+
 
 
 
