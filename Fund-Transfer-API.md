@@ -168,6 +168,19 @@ Sample response:
 ```
 
 
+## Get withdrawal fee - Updated 05/22/19
+path: /v2/fundtransfer/withdrawal/fee/{currency}
+
+http GET
+
+This API retrieves withdrawal fee for a currency. (note: it's an authenticated API)
+
+Sample response:
+
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"fee":10000,"currency":"BTC"}
+```
+
 
 
 
