@@ -50,7 +50,7 @@ All API calls return the following 3 attributes as part of the response:
 
 `success` is a boolean attribute and represents if the API call was successful or not. If it's `true` then `errorCode` and `errorMessage` will be null. When `success` is `false` then `errorCode` and `errorMessage` attributes should have values as per below: 
 
-### list of error codes  
+### List of error codes  
 `errorCode` is an integer number with the following values
 
 * **1**: Authentication errors (see [authentication](https://github.com/BTCMarkets/API/wiki/Authentication) for more detail)    
