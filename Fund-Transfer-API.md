@@ -184,13 +184,17 @@ Sample response:
 
 ## Get fund transfer by id - Updated 05/25/19
 path: /v2/fundtransfer/detail?id=123
+
 http GET
 
 This API returns detail of a fund transfer: 
 
 Sample response:
  
+```json
 {"success":true,"errorCode":null,"errorMessage":null,"fundtransfer":{"status":"Complete","fundTransferId":22531,"description":"XRP withdraw from [me@abc.net] to Address: rU7xxpEozNYUFQxaRD5kueY7z?dt=100000001 amount: 25.00000000 fee: 0.00000000","creationTime":1550603737386,"currency":"XRP","amount":2500000000,"fee":0,"transferType":"WITHDRAW","errorMessage":null,"lastUpdate":1550603819337,"cryptoPaymentDetail":{"address":"rU7xxpEozNYUFQxaRD5kueY7z?dt=100000001","txId":"xrp txid"}}}
+```
+
 
 
 
