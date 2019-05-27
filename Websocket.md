@@ -1,5 +1,7 @@
 
-Note: this version of the WebSocket is being deprecated. Please refer to V2 for the latest documentation. 
+**Note: this version of the WebSocket is being deprecated. Please refer to V2 for the latest documentation.**
+
+
 
 BTC Markets provides real-time public market as well as account related trading events using websocket.
 
