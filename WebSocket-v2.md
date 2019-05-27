@@ -361,9 +361,9 @@ Below are working example of how to connect to this WebSocket feed in different 
 * Python: [[https://github.com/ngin-io/websocket-client-python]]
 
 ### Rate limit
-New connections (and also sending subscription message) to the WebSocket feed are rate limited to 3 attempts per 10 seconds per IP. 
+New connections to the WebSocket feed are rate limited to 3 attempts per 10 seconds per IP. Frequent WebSocket connections that exceed the rate limit will be closed by the server.    
 
 
 ### Connection issues
-From time to time your WebSocket connection may be disconnected (e.g. as we upgrade software on our servers). We recommend refreshing your connection every 24 hours or in case if the connection drops out. 
+From time to time your WebSocket connection may be disconnected (e.g. as we upgrade software on our servers). We recommend adding logic to your client in order to refresh your connection every 24 hours or in case if the connection drops out. 
  
