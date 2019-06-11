@@ -25,7 +25,7 @@ WebSocket v2 provides a number of improvements including:
 Market ids represent a market and are used in order to filter events for only specific markets you are interested in.  
 
 You should be able to pass any active markets as per below:
-https://api.btcm.ngin.io/v2/market/active  
+https://api.btcmarkets.net/v2/market/active  
 
 Format: `BTC-AUD`, `XRP-BTC`, etc. 
 
