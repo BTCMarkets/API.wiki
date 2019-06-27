@@ -68,7 +68,7 @@ sample request:
 
 sample success response:
 ```json
-{"success":true,"errorCode":null,"errorMessage":null,"status":"Pending Authorization"}
+{"success":true,"errorCode":null,"errorMessage":null,"status":"Pending Authorization","fundTransferId":794824,"description":"Withdraw from [john.smith@abc.com] to ANZ, John Smith(BSB: 123456, Account: 234567)","creationTime":1561654869515,"currency":"AUD","amount":5000000000,"fee":0}
 ```
 
 ## Fund Transfer History
