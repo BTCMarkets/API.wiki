@@ -79,6 +79,8 @@ sample request:
 {"orderIds":[6840125478]}
 ```
 
+The array of order ids can have maximum 10 items in it. 
+
 sample response:
 ```json
 {"success":true,"errorCode":null,"errorMessage":null,"responses":[{"success":false,"errorCode":3,"errorMessage":"order does not exist.","id":6840125478}]}
