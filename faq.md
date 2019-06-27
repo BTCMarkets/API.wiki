@@ -7,7 +7,6 @@ We may decide to change those limits or add new ones depending on usage patterns
 ### Default limit: 50 calls per 10 seconds 
  
 * `/order/open`
-* `/order/cancel`
 * `/order/detail`
 * `/account/balance`
 
@@ -18,6 +17,7 @@ We may decide to change those limits or add new ones depending on usage patterns
 ### Lower limit: 20 calls per 10 seconds 
 
 * `/order/create`
+* `/order/cancel`
 * `/order/history`
 * `/order/trade/history`
 * `/account/tradingfee`
