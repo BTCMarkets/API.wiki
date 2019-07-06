@@ -181,7 +181,7 @@ Sample response:
 
 
 ## Get fund transfer by id - Updated 05/25/19
-path: /v2/fundtransfer/detail?id=123
+path: /v2/fundtransfer/detail/123
 
 http GET
 
