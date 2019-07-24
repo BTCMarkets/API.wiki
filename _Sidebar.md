@@ -8,7 +8,7 @@
 
 [**WebSocket v1**](https://github.com/BTCMarkets/API/wiki/Websocket)
 
-**[[Market Data API]]** Updated 9/28/18
+**[[Market Data API]]** Updated 7/24/19
 
 **[[Trading API]]** Updated 03/15/19
 
