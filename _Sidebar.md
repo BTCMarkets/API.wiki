@@ -1,4 +1,4 @@
-**[[Introduction]]** Updated 9/28
+**[[Introduction]]** <sub>updated 9/28/18</sub>
 
 **[[Authentication]]** 
 
@@ -6,16 +6,16 @@
 
 [**WebSocket v2**](https://github.com/BTCMarkets/API/wiki/WebSocket-v2)
 
-[**WebSocket v1** (deprecated)](https://github.com/BTCMarkets/API/wiki/Websocket)
+[**WebSocket v1**](https://github.com/BTCMarkets/API/wiki/Websocket) <sub>deprecated</sub>
 
-**[[Market Data API]]** Updated 7/24/19
+**[[Market Data API]]** <sub>updated 7/24/19</sub>
 
-**[[Trading API]]** Updated 03/15/19
+**[[Trading API]]** <sub>updated 03/15/19</sub>
 
 **[[Transaction API]]**
 
-**[[Account API]]** Updated 3/14/19
+**[[Account API]]** <sub>updated 3/14/19</sub>
 
-**[[Fund Transfer API]]** Updated 12/17/18
+**[[Fund Transfer API]]** <sub>updated 12/17/18</sub>
 
 **[[FAQ]]**
