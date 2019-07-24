@@ -6,7 +6,7 @@
 
 [**WebSocket v2**](https://github.com/BTCMarkets/API/wiki/WebSocket-v2)
 
-[**WebSocket v1**](https://github.com/BTCMarkets/API/wiki/Websocket)
+[**WebSocket v1** (deprecated)](https://github.com/BTCMarkets/API/wiki/Websocket)
 
 **[[Market Data API]]** Updated 7/24/19
 
