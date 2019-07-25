@@ -17,7 +17,7 @@ We may decide to change those limits or add new ones depending on usage patterns
 ### Lower limit: 20 calls per 10 seconds 
 
 * `/order/create`
-* `/order/cancel` (recently increased to 40 calls per 10 seconds)
+* `/order/cancel` (increased to 40 calls per 10 seconds)
 * `/order/history`
 * `/order/trade/history`
 * `/account/tradingfee`
