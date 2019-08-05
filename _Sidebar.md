@@ -16,6 +16,6 @@
 
 **[[Account API]]** <sub>updated 3/14/19</sub>
 
-**[[Fund Transfer API]]** <sub>updated 12/17/18</sub>
+**[[Fund Transfer API]]** <sub>updated 08/06/19</sub>
 
 **[[FAQ]]**
