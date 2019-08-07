@@ -344,14 +344,14 @@ sample response:
 ```
 The response includes orderIds for which cancellation has been requested. 
 
-API authentication reminder: when calling the POST method and if no `marketIds` is provided, your string to sign would look like below (There should be an extra `\n` after the timestamp as per below) 
+API authentication note: When calling this POST method and if no `marketIds` is provided then `string to sign` parameter would look like below (there should be an extra `\n` after the timestamp as per below) 
 ```json
 /v2/order/cancelall
 1565207864688
 
 ```
  
-If `marketIds` is provided then string to sign would look like below:
+If `marketIds` is provided then `string to sign` parameter would look like below:
 ```json
 /v2/order/cancelall
 1565207864688
