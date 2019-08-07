@@ -226,8 +226,6 @@ sample response:
 # v2
 
 ## Open Orders
-Updated 10/1/18!
-
 http GET
 
 path: `/v2/order/open[/{instrument}/{currency}]`
@@ -279,6 +277,8 @@ sample response:
 }
 ``` 
 
+## Open all orders
+
 sample request: `/v2/order/open`
 
 sample response:
@@ -317,26 +317,47 @@ sample response:
             "openVolume": 363507743,
             "clientRequestId": null,
             "trades": []
-        },
-        {
-            "id": 743614,
-            "currency": "AUD",
-            "instrument": "OMG",
-            "orderSide": "Bid",
-            "ordertype": "Limit",
-            "creationTime": 1535664937170,
-            "status": "Placed",
-            "errorMessage": null,
-            "price": 561000000,
-            "volume": 8429747727,
-            "openVolume": 8429747727,
-            "clientRequestId": null,
-            "trades": []
         }
     ]
 }
 
 ```
+
+## Cancel all orders
+This method cancels all open orders for all markets or a specific markets (if `marketIds` parameter is provided as request body)
+
+http POST
+
+path: `/v2/order/cancelall`
+
+If you want to cancel open orders for specific markets only, then please pass the following as the request body:
+```json
+{
+  "marketIds": ["BTC-AUD", "XRP-AUD"] 	
+}
+```
+
+sample response:
+
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"orderIds":[3929899238,3929899017,3929705536]}
+```
+The response includes orderIds for which cancellation has been requested. 
+
+API authentication reminder: when calling the POST method and if no `marketIds` is provided, your string to sign would look like below (There should be an extra `\n` after the timestamp as per below) 
+```json
+/v2/order/cancelall
+1565207864688
+
+```
+ 
+If `marketIds` is provided then string to sign would look like below:
+```json
+/v2/order/cancelall
+1565207864688
+{"marketIds":["BTC-AUD"]}
+```
+
 
 ## Order History
 
