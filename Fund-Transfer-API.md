@@ -210,6 +210,37 @@ Sample response:
 Note: in above example, `totalDailyLimits` for `AUD` represents the total amount of $8000 that can be withdrawn  in a single day and remaining represents how much is left from $8000. This total daily limit can be consumed by any single or multiple crypto currencies listed in the response. The total limit per currency is calculated as the last price of that currency in AUD multiplied by total daily limit. For instance in above example the user can request to withdraw total of ETH 146.17745943 in a single day, given $8000 daily limit. 
 
 
+## Request to withdraw crypto or fiat - Updated 08/08/19
+path: /v2/fundtransfer/withdrawal
+
+http POST
+
+For fiat the following inout params are mandatory:
+* currency 
+* amount 
+Sample input: 
+```json
+{"amount":500000000,"currency":"AUD"}
+```  
+sample output:
+```json
+{"success":true,"errorCode":null,"errorMessage":null,"status":"Pending Authorization","fundTransferId":7072539,"description":"Withdraw from [john.smith@abc.co] to ibank, 123(BSB: 123456, Account: 123456)","creationTime":1565290582058,"currency":"AUD","amount":500000000,"fee":0}
+```
+with above parameters, our system will use your default bank account already saved (first time you requested to withdraw on our website)
+
+Optionally you can also provide below additional parameters:
+* accountNumber
+* accountName
+* bsbNumber
+* bankName (it's mandatory but free text representing the name of your bank.)
+
+The same API can be used to request crypto withdrawal 
+Sample input: 
+```json
+{"amount":500000,"currency":"BTC","address":"your crypto address here"}
+```
+
+
 
 
 
