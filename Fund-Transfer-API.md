@@ -210,7 +210,7 @@ Sample response:
 Note: in above example, `totalDailyLimits` for `AUD` represents the total amount of $8000 that can be withdrawn  in a single day and remaining represents how much is left from $8000. This total daily limit can be consumed by any single or multiple crypto currencies listed in the response. The total limit per currency is calculated as the last price of that currency in AUD multiplied by total daily limit. For instance in above example the user can request to withdraw total of ETH 146.17745943 in a single day, given $8000 daily limit. 
 
 
-## Request to withdraw crypto or fiat - Updated 08/08/19
+## Withdraw crypto or fiat - Updated 08/08/19
 path: /v2/fundtransfer/withdrawal
 
 http POST
