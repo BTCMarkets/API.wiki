@@ -5,24 +5,19 @@ Users can call any public or private APIs and below limits are enforced. For pri
 We may decide to change those limits or add new ones depending on usage patterns and traffic.  
 
 ### Default limit: 50 calls per 10 seconds 
- 
-* `/order/open`
-* `/order/detail`
-* `/account/balance`
+By default and if not specified, all APIs (public or private endpoints) are rate limited at 50 calls per 10 seconds.  
+
+### Lower limit: 30 calls per 10 seconds 
+* `/order/create`
+
+
+### Higher limits 
+The following APIs allow higher limit given the requirement of automated trading bots. They are rate limited at 100 calls per 10 seconds:  
 
 * `/market/{instrument}/{currency}/tick`
 * `/market/{instrument}/{currency}/orderbook`
 * `/market/{instrument}/{currency}/trades`
-
-### Lower limit: 20 calls per 10 seconds 
-
-* `/order/create`
-* `/order/cancel` (increased to 40 calls per 10 seconds)
-* `/order/history`
-* `/order/trade/history`
-* `/account/tradingfee`
-* `/fundtransfer/withdrawEFT`
-* `/fundtransfer/withdrawCrypto`
+* `/v2/market/{instrument}/{currency}/trades`
 
 
 In case if your application is calling above APIs with higher rate then you will receive the following error message: 
