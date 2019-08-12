@@ -79,7 +79,7 @@ sample request:
 {"orderIds":[6840125478]}
 ```
 
-The array of order ids can have maximum 10 items in it. 
+The array of order ids can contain maximum 30 items. 
 
 sample response:
 ```json
