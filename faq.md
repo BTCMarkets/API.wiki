@@ -56,7 +56,15 @@ All API calls return the following 3 attributes as part of the response:
 * **6**: Throttle error (see [call limits](https://github.com/BTCMarkets/API/wiki/faq#are-there-any-restrictions-on-api-calls) for more detail)
 * **7**: Resource not found 
 
-In above cases, the `errorMessage` attribute provides more detail about the underlying issue (e.g. in case of authentication issue due to the requesting sending an invalid time stamp, you will get appropriate message that can be useful for troubleshooting) 
+In above cases, the `errorMessage` attribute provides more information about the the underlying issue (e.g. in case of authentication issue due to the requesting sending an invalid time stamp, you will get appropriate message that can be useful for troubleshooting). 
+
+* Note: 08/15/2019
+Whilst `errorMessage` above provided detail in some cases, however also in some other cases it only provided generic error message (e.g. Invalid argument.) which is not so helpful when troubleshooting. 
+  
+We have recently added a new attribute called `errorDetail` that appears part of the response and provides more detail about the underlying error. For instance when receiving response code of `3` and errorMessage: `invalid argument.` it was difficult to determine exactly what argument/input would have been wrong. Now `errorDetail` would provide more description (e.g. invalid currency).
+  
+
+
 
 
 
