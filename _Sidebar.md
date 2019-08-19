@@ -10,7 +10,7 @@
 
 **[[Market Data API]]** <sub>updated 7/24/19</sub>
 
-**[[Trading API]]** <sub>updated 08/08/19</sub>
+**[[Trading API]]** <sub>updated 08/19/19</sub>
 
 **[[Transaction API]]**
 
