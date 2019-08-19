@@ -14,23 +14,9 @@ Below is the list of possible order status values:
 ## Number Conversion
 All numbers, specifically for price and volume, must be converted to an integer for use in Trading API requests. The conversion is 100000000, or 1E8. For strongly typed programming languages, use of integer or long integer variable types is strongly recommended, as decimals will not be accepted by the API.
 
-## Create an order -UPDATED 03/14
-### Stop Limit orders can now be placed through the API for all currencies
-### Stop orders and Take Profit orders can now be placed through the API for the BTC/AUD market
-path: /order/create
+## Create an order
 
-http POST
-
-Please note:
-* The clientRequestId is not currently used but must be specified. Any string is valid.
-* Price of $130 = 13000000000 (i.e x 100000000)
-* Volume of 1 BTC = 100000000 (i.e x 100000000)
-* When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".   
-* In case of placing **Market** orders, `price` is still required, however the price is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution. 
-* In the case of placing a **Stop Limit** order, the `ordertype` will be `"Stop Limit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`.
-* In the case of placing a **Stop** order, the `ordertype` will be `"Stop"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`. When triggerPrice is reached, a market order will be executed. 
-* In the case of placing a **Take Profit** order, the `ordertype` will be `"Take Profit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`. When triggerPrice is reached, a market order will be executed.
-* For both `Stop` orders and `Take Profit` orders `price` is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution (same as for market orders).
+places a new order if the parameters are correct and the account has sufficient funds.
 
 sample request:
 ```json
@@ -40,8 +26,7 @@ sample request:
   "price": 13000000000,
   "volume": 10000000,
   "orderSide": "Bid",
-  "ordertype": "Limit",
-  "clientRequestId": "abc-cdf-1000"
+  "ordertype": "Limit"
 }
 ```
 
@@ -52,7 +37,7 @@ sample success response:
   "errorCode": null,
   "errorMessage": null,
   "id": 100,
-  "clientRequestId": "abc-cdf-1000"
+  "clientRequestId": null
 }
 ```
 
@@ -63,10 +48,71 @@ sample error response
   "success": false,
   "errorCode": 3,
   "errorMessage": "Invalid argument.",
+  "errorDetail": "Invalid order type",
   "id": 0,
-  "clientRequestId": "abc-cdf-1000",
+  "clientRequestId": "null",
 }
 ```
+
+### General notes 
+* The clientRequestId is not currently used but must be specified. Any string is valid.
+* Price of $130 = 13000000000 (i.e x 100000000)
+* Volume of 1 BTC = 100000000 (i.e x 100000000)
+* When passing AUD as currency, maximum 2 decimal points are allowed. In above example, $130 and $130.12 are allowed but $130.123 will return "invalid amount".   
+* In case of placing **Market** orders, `price` price is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution. 
+
+### Order types  
+The following types of orders are supported: 
+* Limit
+* Market
+* Stop Limit 
+* Take Profit
+* Stop 
+
+### Stop orders 
+* In the case of placing a **Stop Limit** order, the `ordertype` will be `"Stop Limit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`.
+* In the case of placing a **Stop** order, the `ordertype` will be `"Stop"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`. When triggerPrice is reached, a market order will be executed. 
+* In the case of placing a **Take Profit** order, the `ordertype` will be `"Take Profit"`, and an additional field `triggerPrice` must be supplied with the same number conversion as `price`. When triggerPrice is reached, a market order will be executed.
+* For both `Stop` orders and `Take Profit` orders `price` is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution (same as for market orders).
+
+
+### Post-Only orders  (08/22)
+`postOnly` is an optional boolean flag with true/false value. The default is false for all new orders. When this option is set to `true` then it means the order should only be posted to the orderbook if it does not result in any trades at the time of placement.  If any part of the order results in trade execution, the order will be cancelled. Please note: once the order is accepted as part of the initial placement then it may execute at any later time depending on the market price movements. The option is only applied for the time of placement.   
+
+`postOnly` option is only applicable to `Limit` orders.
+
+This option is mainly useful for market makers and liquidity providers. 
+
+
+### Time In Force (08/22)
+`timeInForce` option allows traders to control order life time with the following possible values. 
+* `GTC`: good to cancel (the default value if not specified)
+* `IOC`: immediate or cancel. The order should be cancelled immediately after being placed in the orderbook. the order may or may not execute and hence it may be cancelled partially or fully. 
+* `FOK`: fill or kill. the order is cancelled if it's not executed fully at the time of placement. 
+
+When `postOnly` option is set to `true` then the only possible value for `timeInForce` is `IOC` or leave it as empty. 
+
+`timeInForce` option is only applicable to `Limit` orders.
+
+### Self Trade Prevention (08/22)
+`selfTrade` option allows traders to control possibility of their own orders execute against each other. possible values are `A` (self trade is allowed that is the default behavior) and `P` to prevent this behavior 
+
+
+### sample request with all of the options:
+```json
+{
+  "currency": "AUD",
+  "instrument": "BTC",
+  "price": 13000000000,
+  "volume": 10000000,
+  "orderSide": "Bid",
+  "ordertype": "Limit",
+  "postOnly": false,
+  "timeInForce": "FOK",
+  "selfTrade": "A"
+}
+```
+
 
 ## Cancel an order
 path: /order/cancel
@@ -85,6 +131,7 @@ sample response:
 ```json
 {"success":true,"errorCode":null,"errorMessage":null,"responses":[{"success":false,"errorCode":3,"errorMessage":"order does not exist.","id":6840125478}]}
 ```
+
 
 ## Order history
 path: /order/history
