@@ -92,11 +92,35 @@ This option is mainly useful for market makers and liquidity providers.
 
 When `postOnly` option is set to `true` then the only possible value for `timeInForce` is `IOC` or leave it as empty. 
 
+
+### Target Amount (08/22)
+This is an optional parameter allowing traders to instruct the system to `sell` (or `buy)` as many number of `instrument` as possible so that the `targetAmount` is reached. For example, as a trader, I'd like to receive $100 (the target amount) by selling as many of my `XRPs` (the actual volume is determined by the system at the time of placing the order).  The system then makes best effort to determine the total volume of `XRP` that is needed to sell in order to generate $100 considering all trading fees, partial order match, etc. 
+
+This feature eliminates the need for traders to calculate how many XRP's are needed before placing an order and particularly when marker is moving quickly, this might be a difficult task. 
+
+This option also works for `Bid` orders with the use case being: I'd like to spend maximum $100 on buying `LTC` and the system determines the total volume that I can purchase considering all fees.
+
+`targetAmount` option is only applicable to `Market` orders.
+
+below is a sample request when specifying target amount:
+
+```json
+{
+  "currency": "AUD",
+  "instrument": "XRP",
+  "targetAmount": 10000000000,
+  "orderSide": "Ask",
+  "ordertype": "Market"
+}
+```
+Please note that `price` and `volume` are not required when using `targetAmount`. 
+
+
 ### Self Trade Prevention (08/22)
 `selfTrade` option allows traders to control possibility of their own orders execute against each other. possible values are `A` (self trade is allowed that is the default behavior) and `P` to prevent this behavior 
 
 
-### sample request with all of the options:
+sample request with all of the options:
 ```json
 {
   "currency": "AUD",
