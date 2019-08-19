@@ -92,8 +92,6 @@ This option is mainly useful for market makers and liquidity providers.
 
 When `postOnly` option is set to `true` then the only possible value for `timeInForce` is `IOC` or leave it as empty. 
 
-`timeInForce` option is only applicable to `Limit` orders.
-
 ### Self Trade Prevention (08/22)
 `selfTrade` option allows traders to control possibility of their own orders execute against each other. possible values are `A` (self trade is allowed that is the default behavior) and `P` to prevent this behavior 
 
