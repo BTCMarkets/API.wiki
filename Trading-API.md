@@ -76,7 +76,7 @@ The following types of orders are supported:
 * For both `Stop` orders and `Take Profit` orders `price` is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution (same as for market orders).
 
 
-### Post-Only orders  (08/22)
+### Post-Only orders  (go live on 08/26)
 `postOnly` is an optional boolean flag with true/false value. The default is false for all new orders. When this option is set to `true` then it means the order should only be posted to the orderbook if it does not result in any trades at the time of placement.  If any part of the order results in trade execution, the order will be cancelled. Please note: once the order is accepted as part of the initial placement then it may execute at any later time depending on the market price movements. The option is only applied for the time of placement.   
 
 `postOnly` option is only applicable to `Limit` orders.
@@ -84,7 +84,7 @@ The following types of orders are supported:
 This option is mainly useful for market makers and liquidity providers. 
 
 
-### Time In Force (08/22)
+### Time In Force (08/26)
 `timeInForce` option allows traders to control order life time with the following possible values. 
 * `GTC`: good to cancel (the default value if not specified)
 * `IOC`: immediate or cancel. The order should be cancelled immediately after being placed in the orderbook. the order may or may not execute and hence it may be cancelled partially or fully. 
@@ -93,7 +93,7 @@ This option is mainly useful for market makers and liquidity providers.
 When `postOnly` option is set to `true` then the only possible value for `timeInForce` is `IOC` or leave it as empty. 
 
 
-### Target Amount (08/22)
+### Target Amount (08/26)
 This is an optional parameter allowing traders to instruct the system to `sell` (or `buy)` as many number of `instrument` as possible so that the `targetAmount` is reached. For example, as a trader, I'd like to receive $100 (the target amount) by selling as many of my `XRPs` (the actual volume is determined by the system at the time of placing the order).  The system then makes best effort to determine the total volume of `XRP` that is needed to sell in order to generate $100 considering all trading fees, partial order match, etc. 
 
 This feature eliminates the need for traders to calculate how many XRP's are needed before placing an order and particularly when marker is moving quickly, this might be a difficult task. 
@@ -116,9 +116,10 @@ below is a sample request when specifying target amount:
 Please note that `price` and `volume` are not required when using `targetAmount`. 
 
 
-### Self Trade Prevention (08/22)
+### Self Trade Prevention (08/26)
 `selfTrade` option allows traders to control possibility of their own orders execute against each other. possible values are `A` (self trade is allowed that is the default behavior) and `P` to prevent this behavior 
 
+Please note that this option is only checked at the time of order arrival and only once. If the order stays in the orderbook then this option is not applicable. 
 
 sample request with all of the options:
 ```json
