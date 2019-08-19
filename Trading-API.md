@@ -76,7 +76,7 @@ The following types of orders are supported:
 * For both `Stop` orders and `Take Profit` orders `price` is ultimately set by matching engine depending on existing orders in the orderbook at the time of trade execution (same as for market orders).
 
 
-### Post-Only orders  (go live on 08/26)
+### Post-Only orders  (going live on 08/26)
 `postOnly` is an optional boolean flag with true/false value. The default is false for all new orders. When this option is set to `true` then it means the order should only be posted to the orderbook if it does not result in any trades at the time of placement.  If any part of the order results in trade execution, the order will be cancelled. Please note: once the order is accepted as part of the initial placement then it may execute at any later time depending on the market price movements. The option is only applied for the time of placement.   
 
 `postOnly` option is only applicable to `Limit` orders.
