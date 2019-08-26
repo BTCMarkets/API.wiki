@@ -87,10 +87,11 @@ This option is mainly useful for market makers and liquidity providers.
 ### Time In Force (08/30)
 `timeInForce` option allows traders to control order life time with the following possible values. 
 * `GTC`: good to cancel (the default value if not specified)
-* `IOC`: immediate or cancel. The order should be cancelled immediately after being placed in the orderbook. the order may or may not execute and hence it may be cancelled partially or fully. 
-* `FOK`: fill or kill. the order is cancelled if it's not executed fully at the time of placement. 
+* `IOC`: immediate or cancel. The order should be cancelled immediately after being placed in the orderbook. The order may be matched against existing orders as part of the initial placement in the orderbook but any volume that is is left from trade matching will be cancelled immediately after placement. Therefore possible results of an order with `IOC` option will be either `Fully Matched`, `Partially Matched`, `Cancelled` or `Partially Cancelled`.
 
-When `postOnly` option is set to `true` then the only possible value for `timeInForce` is `IOC` or leave it as empty. 
+* `FOK`: fill or kill. The order is cancelled if it's not executed fully at the time of placement. Possible results of an order with `FOK` option will be either `Fully Matched` or `Cancelled` immediately.  
+
+Note: When `postOnly` option is set to `true` then the only possible value for `timeInForce` is `IOC` or leave it as empty. 
 
 
 ### Target Amount (08/30)
