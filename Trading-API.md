@@ -117,7 +117,9 @@ Please note that `price` and `volume` are not required when using `targetAmount`
 
 
 ### Self Trade Prevention (08/30)
-`selfTrade` option allows traders to control possibility of their own orders execute against each other. possible values are `A` (self trade is allowed that is the default behavior) and `P` to prevent this behavior 
+`selfTrade` option allows traders to control possibility of their own orders execute against each other. For instance if you already have an order already in the orderbook to buy 100 `XRP` for price of 0.50 and then place a new order to sell 50 `XRP` with the price of 0.5 then the new sell order will be cancelled immediately and won't be submitted to the orderbook. The existing order will continue to stay in the orderbook. 
+
+Possible values for `selfTrade` option are `A` (self trade is allowed that is the default behavior) and `P` to prevent self trade.
 
 Please note that this option is only checked at the time of order arrival and only once. If the order stays in the orderbook then this option is not applicable. 
 
