@@ -120,7 +120,9 @@ Please note that `price` and `volume` are not required when using `targetAmount`
 ### Self Trade Prevention (08/30)
 `selfTrade` option allows traders to control possibility of their own orders execute against each other. For instance if you already have an order already in the orderbook to buy 100 `XRP` for price of 0.50 and then place a new order to sell 100 `XRP` with the same price of 0.50 then the new sell order will be cancelled immediately and won't be submitted to the orderbook. The existing order (the the buy order for 100 XRP) will continue to stay in the orderbook and will work as normal. 
 
-Please note that this option is only checked at the time of order arrival and only once. If the order stays in the orderbook then this option is not applicable anymore. 
+The same is true also when the new order has the potential to partially match existing orders. So in above sample (your existing buy order of 100 `XRP`) and if you place a new sell order with selfTrade option to sell 200 `XRP` (given that 100 of those `XRP` will potentially match with an existing order that does not belong to you) then again the entire new sell order will be cancelled immediately due to self trade option. 
+   
+Please also note that this option is only checked at the time of order arrival and only once. If the order stays in the orderbook then this option is not applicable anymore. 
 
 Possible values for `selfTrade` option are `A` (self trade is allowed that is the default behavior) and `P` to prevent self trade.
 
