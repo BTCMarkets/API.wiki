@@ -1,3 +1,7 @@
+Please find the latest and most up to date documentation here:
+https://docs.btcmarkets.net
+
+
 WebSocket feed provides real-time market data covering orderbook updates, order life cycle and trades. 
 
 note: This will remain beta version for a few weeks before it's released around April 2019. 
